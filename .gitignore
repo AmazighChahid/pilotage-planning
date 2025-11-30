@@ -1,0 +1,5 @@
+node_modules/
+dist/
+dist-analyse/
+dist-banc/
+construire.local.ps1

@@ -1,0 +1,9 @@
+# Journal des versions
+
+Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
+
+## 1.0.0 — 30/11/2025
+
+- Première version de Master plan. Plusieurs plannings MS Project au format .mpp sont réunis sur une page, avec un couloir par sous-projet.
+- La vue consolidée peut être exportée au format PNG.
+- La rubrique « À propos de Master plan » regroupe le numéro de version, les mentions légales et les informations de licence.
