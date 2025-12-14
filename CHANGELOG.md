@@ -2,9 +2,9 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
-## En cours
+## 1.0.1 — 14/12/2025
 
-- Lisez-moi : installation et premiers pas
+- Correction des dates de jalons et de la lecture des fichiers .mpp issus de Project 2010.
 
 ## 1.0.0 — 30/11/2025
 
