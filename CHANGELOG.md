@@ -2,10 +2,6 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
-## En cours
-
-- Lecture des plannings XML MS Project
-
 ## 1.0.1 — 14/12/2025
 
 - Correction des dates de jalons et de la lecture des fichiers .mpp issus de Project 2010.
