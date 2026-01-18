@@ -2,6 +2,11 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 1.1.0 — 18/01/2026
+
+- L’import MS Project prend également en charge le format XML.
+- Une légende facilite la lecture de la vue consolidée, qui peut désormais être imprimée.
+
 ## 1.0.1 — 14/12/2025
 
 - Correction des dates de jalons et de la lecture des fichiers .mpp issus de Project 2010.
