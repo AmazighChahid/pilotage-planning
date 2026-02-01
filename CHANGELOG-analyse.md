@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## En cours
+
+- Analyse planning : indicateurs de logique, contraintes, marges et durées
+
 ## 1.0.1 — 25/01/2026
 
 - Correction du décompte des nouvelles activités, qui incluait à tort les tâches récapitulatives.
