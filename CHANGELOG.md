@@ -2,6 +2,10 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 1.2.0 — 22/02/2026
+
+- Les plannings Primavera P6 au format .xer peuvent rejoindre les plannings MS Project dans la vue consolidée.
+
 ## 1.1.0 — 18/01/2026
 
 - L’import MS Project prend également en charge le format XML.
