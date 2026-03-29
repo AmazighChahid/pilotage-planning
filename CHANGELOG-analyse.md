@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.2.1 — 29/03/2026
+
+- Correction de la lecture des contraintes et des liens avec décalage dans les fichiers Primavera P6.
+
 ## 1.2.0 — 15/03/2026
 
 - L’analyse prend en charge les plannings Primavera P6 au format .xer. Un planning P6 peut également être comparé à une version issue de MS Project.
