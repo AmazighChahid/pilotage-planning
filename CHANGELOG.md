@@ -2,6 +2,10 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## En cours
+
+- Mises à jour : modèle des versions successives d'un document
+
 ## 1.2.1 — 08/03/2026
 
 - Correction de la lecture des calendriers et des jalons de fin dans les fichiers Primavera P6.
