@@ -2,9 +2,9 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
-## En cours
+## 1.3.0 — 12/04/2026
 
-- Mises à jour : modèle des versions successives d'un document
+- Un même document conserve ses mises à jour successives. À chaque mise à jour, les dates sont comparées à celles de la précédente pour faire apparaître les glissements.
 
 ## 1.2.1 — 08/03/2026
 
