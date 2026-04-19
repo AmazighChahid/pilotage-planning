@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## En cours
+
+- Analyse planning : remontée du prédécesseur pilotant
+
 ## 1.2.1 — 29/03/2026
 
 - Correction de la lecture des contraintes et des liens avec décalage dans les fichiers Primavera P6.
