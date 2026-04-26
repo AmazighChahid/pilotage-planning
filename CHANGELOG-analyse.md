@@ -2,9 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
-## En cours
+## 1.3.0 — 26/04/2026
 
-- Analyse planning : remontée du prédécesseur pilotant
+- L’outil calcule le chemin qui pilote une activité cible et le compare à celui de la version précédente.
+- Les chemins sous-critiques sont classés selon leur marge.
 
 ## 1.2.1 — 29/03/2026
 
