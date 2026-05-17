@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.4.0 — 17/05/2026
+
+- Un rapport A4 réunit les informations du projet, les résultats de synthèse et le détail des indicateurs. Il peut être imprimé ou exporté en PDF.
+
 ## 1.3.0 — 26/04/2026
 
 - L’outil calcule le chemin qui pilote une activité cible et le compare à celui de la version précédente.
