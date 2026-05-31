@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.4.1 — 31/05/2026
+
+- L’écran « Chemins » indique le point où les chemins d’une même cible divergent entre deux versions du planning.
+- Le logigramme des prédécesseurs et l’affichage des dates contraintes complètent l’analyse des chemins sous-critiques.
+
 ## 1.4.0 — 17/05/2026
 
 - Un rapport A4 réunit les informations du projet, les résultats de synthèse et le détail des indicateurs. Il peut être imprimé ou exporté en PDF.
