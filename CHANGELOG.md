@@ -2,6 +2,10 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 1.4.1 — 07/06/2026
+
+- Correction du rendu des polices et des libellés tronqués dans les exports PowerPoint.
+
 ## 1.4.0 — 24/05/2026
 
 - Le planning peut être exporté en PDF vectoriel ou en présentation PowerPoint. Dans PowerPoint, les barres, les jalons et les textes restent modifiables.
