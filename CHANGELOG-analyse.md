@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## En cours
+
+- Analyse planning : Gantt du chemin sur le moteur de Master plan
+
 ## 1.4.1 — 31/05/2026
 
 - L’écran « Chemins » indique le point où les chemins d’une même cible divergent entre deux versions du planning.
