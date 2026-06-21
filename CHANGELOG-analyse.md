@@ -2,9 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
-## En cours
+## 1.5.0 — 21/06/2026
 
-- Analyse planning : Gantt du chemin sur le moteur de Master plan
+- Le chemin qui pilote une activité cible peut être représenté en Gantt, avec une ligne par phase et les provisions associées.
+- Le Gantt peut être exporté en image PNG ou en présentation PowerPoint.
 
 ## 1.4.1 — 31/05/2026
 
