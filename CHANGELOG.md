@@ -2,6 +2,10 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## En cours
+
+- Import CSV : séparateur et colonnes détectés
+
 ## 1.4.1 — 07/06/2026
 
 - Correction du rendu des polices et des libellés tronqués dans les exports PowerPoint.
