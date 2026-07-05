@@ -2,9 +2,9 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
-## En cours
+## 1.5.0 — 05/07/2026
 
-- Import CSV : séparateur et colonnes détectés
+- L’import s’étend aux fichiers Excel et CSV. Les colonnes sont détectées automatiquement pour faciliter leur correspondance avec les champs du planning.
 
 ## 1.4.1 — 07/06/2026
 
