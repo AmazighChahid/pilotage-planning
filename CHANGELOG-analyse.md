@@ -2,6 +2,10 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.5.1 — 12/07/2026
+
+- Correction des écarts de dates que l’outil calculait en jours calendaires au lieu de jours ouvrés.
+
 ## 1.5.0 — 21/06/2026
 
 - Le chemin qui pilote une activité cible peut être représenté en Gantt, avec une ligne par phase et les provisions associées.
