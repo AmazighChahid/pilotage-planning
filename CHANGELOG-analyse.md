@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.5.2 — 26/07/2026
+
+- Les réglages du Gantt peuvent être enregistrés. Plusieurs Gantt peuvent être produits en série, fusionnés ou ouverts dans Master plan.
+- Des graphiques permettent de suivre l’évolution des provisions entre les versions du planning.
+
 ## 1.5.1 — 12/07/2026
 
 - Correction des écarts de dates que l’outil calculait en jours calendaires au lieu de jours ouvrés.
