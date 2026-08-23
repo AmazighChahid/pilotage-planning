@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.6.0 — 23/08/2026
+
+- L’import s’étend aux plannings Excel et CSV, avec détection automatique des colonnes.
+- La synthèse rassemble le score, les compteurs et le statut des indicateurs. L’historique permet de suivre leur évolution d’une version du planning à l’autre.
+
 ## 1.5.2 — 26/07/2026
 
 - Les réglages du Gantt peuvent être enregistrés. Plusieurs Gantt peuvent être produits en série, fusionnés ou ouverts dans Master plan.
