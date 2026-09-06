@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.6.1 — 06/09/2026
+
+- Une palette de commandes et des raccourcis clavier donnent accès aux fonctions d’analyse. Chaque écran dispose d’une aide contextuelle.
+- L’interface propose un thème clair et un thème sombre.
+
 ## 1.6.0 — 23/08/2026
 
 - L’import s’étend aux plannings Excel et CSV, avec détection automatique des colonnes.
