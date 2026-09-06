@@ -2,6 +2,11 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 1.6.0 — 06/09/2026
+
+- Les phases peuvent être classées par nature. Des règles de mise en forme conditionnelle permettent de les distinguer dans le planning.
+- L’export Excel reprend la trame du diagramme de Gantt.
+
 ## 1.5.0 — 05/07/2026
 
 - L’import s’étend aux fichiers Excel et CSV. Les colonnes sont détectées automatiquement pour faciliter leur correspondance avec les champs du planning.
