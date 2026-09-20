@@ -2,10 +2,6 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
-## En cours
-
-- Revue 2MLA : séances, adhérence et robustesse
-
 ## 1.6.1 — 06/09/2026
 
 - Une palette de commandes et des raccourcis clavier donnent accès aux fonctions d’analyse. Chaque écran dispose d’une aide contextuelle.
