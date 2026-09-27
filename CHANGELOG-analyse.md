@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.7.0 — 27/09/2026
+
+- Introduction de la revue 2MLA pour examiner l’adhérence et la robustesse de chaque activité.
+- Le titulaire peut préparer la séance dans un fichier Excel. Une fois le fichier rempli, l’outil reprend ses réponses dans la revue.
+
 ## 1.6.1 — 06/09/2026
 
 - Une palette de commandes et des raccourcis clavier donnent accès aux fonctions d’analyse. Chaque écran dispose d’une aide contextuelle.
