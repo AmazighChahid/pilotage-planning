@@ -2,6 +2,10 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 1.6.1 — 04/10/2026
+
+- Amélioration des performances sur les plannings volumineux.
+
 ## 1.6.0 — 06/09/2026
 
 - Les phases peuvent être classées par nature. Des règles de mise en forme conditionnelle permettent de les distinguer dans le planning.
