@@ -2,6 +2,12 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.7.1 — 11/10/2026
+
+- La revue signale les activités apparues depuis la version précédente et les exclut du calcul des taux d’adhérence et de robustesse.
+- Le survol d’une date de début ou de fin affiche la date de la version précédente. Dans le fichier Excel, cette information figure en note de cellule.
+- Amélioration des performances sur les plannings de plus de 10 000 activités.
+
 ## 1.7.0 — 27/09/2026
 
 - Introduction de la revue 2MLA pour examiner l’adhérence et la robustesse de chaque activité.
