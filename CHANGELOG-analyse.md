@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.8.0 — 18/10/2026
+
+- Chaque séance 2MLA dispose d’une fiche de synthèse. Un diagramme de Pareto classe les causes par fréquence et le suivi des taux permet de comparer l’adhérence et la robustesse d’une séance à l’autre.
+- Les utilisateurs choisissent les champs du planning à afficher dans la revue et dans le fichier de préparation.
+
 ## 1.7.1 — 11/10/2026
 
 - La revue signale les activités apparues depuis la version précédente et les exclut du calcul des taux d’adhérence et de robustesse.
