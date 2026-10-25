@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 1.8.1 — 25/10/2026
+
+- Le fichier de préparation Excel comprend un onglet « Planning global ». Pour une revue par segment, l’outil génère un fichier par segment, les regroupe dans une archive .zip et relit l’ensemble des fichiers remplis en une seule fois.
+- Le champ « Fait » peut être renseigné dans Excel ou directement en séance. La revue signale les activités déclarées faites alors qu’un prédécesseur reste inachevé.
+
 ## 1.8.0 — 18/10/2026
 
 - Chaque séance 2MLA dispose d’une fiche de synthèse. Un diagramme de Pareto classe les causes par fréquence et le suivi des taux permet de comparer l’adhérence et la robustesse d’une séance à l’autre.
