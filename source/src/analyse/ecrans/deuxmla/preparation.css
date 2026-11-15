@@ -1,0 +1,21 @@
+/* Fichier de préparation 2MLA : segmentation, relecture de plusieurs fichiers, dépôt, antérieures non achevées */
+.pr-depot { display: inline-flex; border-radius: var(--rayon-3); transition: box-shadow var(--duree-rapide) var(--courbe-entree); }
+.pr-depot.survol { box-shadow: 0 0 0 2px var(--accent); }
+.pr-relecture-depot { position: relative; border-radius: var(--rayon-3); transition: box-shadow var(--duree-rapide) var(--courbe-entree); }
+.pr-relecture-depot.survol { box-shadow: 0 0 0 2px var(--accent); }
+.pr-segmentation { display: flex; flex-direction: column; gap: var(--e-4); }
+.pr-apercu { display: flex; flex-direction: column; border: 1px solid var(--filet); border-radius: var(--rayon-3); max-height: 240px; overflow-y: auto; }
+.pr-apercu li { display: flex; justify-content: space-between; gap: var(--e-3); min-height: 30px; align-items: center; padding: 0 var(--e-3); border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-s); }
+.pr-apercu li:last-child { border-bottom: 0; }
+.pr-apercu-tete { font-size: var(--texte-s); color: var(--encre-3); }
+.dm-relecture-liste li.pr-fichier { grid-template-columns: minmax(0, 1fr) auto; }
+.pr-fichier-nom { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-fichier-chiffres { display: flex; gap: var(--e-3); color: var(--encre-3); }
+.pr-conflit-valeurs { display: flex; flex-direction: column; gap: 2px; color: var(--defavorable-encre); }
+.pr-anterieures { display: flex; flex-direction: column; border: 1px solid var(--filet); border-radius: var(--rayon-3); }
+.pr-anterieures li { display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--e-3); align-items: center; min-height: 32px; padding: 0 var(--e-3); border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-s); }
+.pr-anterieures li:last-child { border-bottom: 0; }
+.pr-anterieures li > .an-lien { justify-self: start; }
+.pr-anterieures-avant { color: var(--avertissement-encre); }
+.pr-bloc-anterieures { flex: none; margin-bottom: var(--e-4); }
+.pr-rien { display: flex; align-items: center; gap: 6px; font-size: var(--texte-s); color: var(--favorable-encre); }

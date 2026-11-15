@@ -1,0 +1,83 @@
+/* Écran Synthèse (préfixe sy-, jetons de theme.css seulement) : bandeaux d'état, score, compteurs, statuts des indicateurs, points non mesurés, historique. */
+
+.sy-page { display: flex; flex-direction: column; gap: var(--e-6); max-width: 1480px; margin: 0 auto; }
+
+/* Bandeau d'état */
+.sy-bandeau { display: flex; align-items: center; gap: var(--e-3); padding: 10px var(--e-4); border-radius: var(--rayon-4); font-size: var(--texte-m); }
+.sy-bandeau p { flex: 1; min-width: 0; }
+.sy-bandeau.info { background: var(--info-fond); color: var(--info-encre); }
+.sy-bandeau.avertissement { background: var(--avertissement-fond); color: var(--avertissement-encre); }
+.sy-bandeau > .icone { flex: none; }
+
+/* Score et compteurs */
+.sy-tete { display: grid; grid-template-columns: minmax(360px, 420px) minmax(0, 1fr); gap: var(--e-4); align-items: stretch; }
+.sy-score { position: relative; display: flex; align-items: center; gap: var(--e-5); padding: var(--e-5); overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-5); background: var(--surface); box-shadow: var(--elevation-1), var(--reflet); }
+.sy-score::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.sy-score.favorable::before { background: var(--favorable); } .sy-score.avertissement::before { background: var(--avertissement); } .sy-score.defavorable::before { background: var(--defavorable); }
+.sy-score-valeur { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.sy-score-valeur .compteur { font-family: var(--police-titre); font-size: var(--texte-3xl); font-weight: var(--graisse-forte); letter-spacing: -.02em; color: var(--titre); }
+.sy-score-valeur small { font-size: var(--texte-s); font-weight: var(--graisse-moyenne); color: var(--encre-3); }
+.sy-score-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.sy-score-texte h2 { font-size: var(--texte-l); }
+.sy-score-texte p { font-size: var(--texte-m); color: var(--encre-2); }
+.sy-score-tendance { display: flex; align-items: center; gap: var(--e-2); }
+.sy-score-tendance span:first-child { font-size: var(--texte-s); color: var(--encre-3); }
+.sy-sans-tendance { color: var(--encre-desactivee); }
+.sy-compteurs { min-width: 0; }
+.sy-compteurs .tu-rangee { grid-template-columns: repeat(5, minmax(0, 1fr)); height: 100%; }
+.sy-penalites { width: 380px; }
+.sy-penalites-corps { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-4); font-size: var(--texte-m); }
+.sy-penalites-corps h3 { font-size: var(--texte-base); }
+.sy-penalites-corps p { color: var(--encre-2); }
+.sy-penalites-corps ul { display: flex; flex-direction: column; }
+.sy-penalites-corps li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); padding: 5px 0; border-bottom: 1px solid var(--filet-doux); }
+.sy-penalites-corps li b { color: var(--defavorable-encre); }
+.sy-penalites-total { border-bottom: 0 !important; font-weight: var(--graisse-forte); }
+.sy-penalites-total b { color: var(--titre) !important; }
+.sy-penalites-non { font-size: var(--texte-s); }
+
+/* Colonnes : statuts à gauche, non mesurés et historique à droite */
+.sy-colonnes { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--e-6); align-items: start; }
+.sy-cote { display: flex; flex-direction: column; gap: var(--e-6); min-width: 0; }
+.sy-statuts { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.sy-statuts-entete, .sy-statut { display: grid; grid-template-columns: minmax(180px, 1fr) 110px 96px 112px 108px; gap: var(--e-3); align-items: center; }
+.sy-statuts-entete { padding: 8px var(--e-4); border-bottom: 1px solid var(--filet); background: var(--grille-entete-fond); font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--encre-2); }
+.sy-statut { width: 100%; padding: 7px var(--e-4); border: 0; border-bottom: 1px solid var(--grille-separateur); background: none; font-size: var(--texte-m); text-align: left; color: var(--encre); transition: background-color var(--duree-rapide) var(--courbe-entree); }
+.sy-statut:last-child { border-bottom: 0; }
+.sy-statut:hover { background: var(--survol); }
+.sy-statut.alerte { box-shadow: inset 3px 0 0 var(--defavorable); }
+.sy-statut.vigilance { box-shadow: inset 3px 0 0 var(--avertissement); }
+.sy-statut-libelle { display: flex; flex-direction: column; min-width: 0; }
+.sy-statut-libelle b { overflow: hidden; font-weight: var(--graisse-moyenne); text-overflow: ellipsis; white-space: nowrap; }
+.sy-statut-libelle small { font-size: var(--texte-xs); color: var(--encre-3); }
+.sy-seuil { font-size: var(--texte-s); color: var(--encre-2); }
+.sy-absent { font-size: var(--texte-s); color: var(--encre-desactivee); }
+.sy-statut-fin { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.sy-statut-fin > .icone { color: var(--encre-3); opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.sy-statut:hover .sy-statut-fin > .icone { opacity: 1; }
+
+/* Points non mesurés */
+.sy-non-mesures { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.sy-non-mesures li { display: grid; grid-template-columns: 20px minmax(140px, auto) minmax(0, 1fr); gap: var(--e-2); align-items: center; padding: 8px var(--e-4); border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-m); }
+.sy-non-mesures li:last-child { border-bottom: 0; }
+.sy-non-mesures li .an-lien { text-align: left; }
+.sy-non-mesures li span { font-size: var(--texte-s); color: var(--encre-3); }
+.sy-note { font-size: var(--texte-m); color: var(--encre-3); }
+
+/* Historique */
+.sy-historique { display: flex; flex-direction: column; gap: var(--e-3); }
+.sy-choix { flex-wrap: wrap; }
+.sy-choix .gr-pastille:disabled { opacity: .45; cursor: not-allowed; }
+.sy-table-defile { overflow-x: auto; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.sy-table { width: 100%; border-collapse: collapse; font-size: var(--texte-s); white-space: nowrap; }
+.sy-table th { padding: 7px 10px; border-bottom: 1px solid var(--filet); background: var(--grille-entete-fond); font-weight: var(--graisse-forte); text-align: left; color: var(--encre-2); }
+.sy-table td { padding: 6px 10px; border-bottom: 1px solid var(--grille-separateur); color: var(--encre); }
+.sy-table td.chiffres { text-align: right; }
+.sy-table tr:last-child td { border-bottom: 0; }
+.sy-table tr.courante td { background: var(--selection); }
+.sy-table tr.courante td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+
+@media (max-width: 1280px) {
+  .sy-tete, .sy-colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+.sy-historique-reglages { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); }

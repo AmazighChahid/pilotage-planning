@@ -2,6 +2,16 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 2.0.0 — 15/11/2026
+
+- Depuis l’accueil, un assistant guide la création du document, du choix des plannings et du gabarit jusqu’à la sélection des tâches, du titre et de la date. L’application fonctionne dans le navigateur, sans installation ni serveur.
+- Le format .masterplan permet d’enregistrer et de reprendre un document. Le navigateur conserve le brouillon et donne accès aux documents récents.
+- Les tâches sont organisées dans une arborescence WBS repliable et rattachées aux phases par leur numéro unique. Le bilan indique les tâches restant à rattacher et les correspondances peuvent être exportées.
+- Le suivi des glissements s’étend à toute mise à jour choisie comme référence. Les changements sont visibles avant validation, et les retouches de présentation ainsi que les objets sont conservés.
+- Les vues Gantt et frise permettent d’ajuster les couloirs, l’axe du temps, les barres, les jalons et leurs libellés. Des filtres, des objets et des liens complètent la présentation.
+- Les exports s’enrichissent des formats JPG, SVG et CSV, de la copie dans le presse-papiers et de la création d’une copie anonymisée du document.
+- Une palette de commandes, des raccourcis clavier et une visite guidée facilitent la navigation. L’interface propose un thème clair et un thème sombre.
+
 ## 1.6.1 — 04/10/2026
 
 - Amélioration des performances sur les plannings volumineux.

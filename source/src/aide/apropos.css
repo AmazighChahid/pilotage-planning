@@ -1,0 +1,12 @@
+/* À propos : mentions, licence dépliable, composants tiers, journal des versions */
+.ai-apropos { display: flex; flex-direction: column; gap: var(--e-5); font-size: var(--texte-m); line-height: var(--interligne); color: var(--encre); }
+.ai-apropos section { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); }
+.ai-apropos h3 { font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ai-licence { align-self: stretch; max-height: 240px; overflow: auto; padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-creuse); font-family: var(--police-fixe); font-size: var(--texte-xs); line-height: 1.5; color: var(--encre-2); white-space: pre-wrap; }
+.ai-composants { align-self: stretch; display: flex; flex-direction: column; gap: 6px; }
+.ai-composants > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-3); padding-bottom: 6px; border-bottom: 1px solid var(--filet-doux); }
+.ai-composants dd { color: var(--encre-2); }
+.ai-journal { align-self: stretch; display: flex; flex-direction: column; gap: var(--e-3); }
+.ai-journal h4 { font-size: var(--texte-m); font-weight: var(--graisse-forte); color: var(--titre); }
+.ai-journal p, .ai-journal li { color: var(--encre-2); }
+.ai-journal ul { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-left: 18px; list-style: disc; }

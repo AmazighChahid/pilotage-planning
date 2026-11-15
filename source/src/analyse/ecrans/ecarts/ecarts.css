@@ -1,0 +1,34 @@
+/* Écran Écarts (préfixe ea-, jetons de theme.css seulement) : tables d'écarts à barre propre, statut et compléments, décalages. */
+
+/* Table d'écarts : la barre de l'écran remplace celle de la grille, qui ne montrerait que son compte */
+.ea-onglet.pleine { display: flex; flex-direction: column; }
+.ea-table { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--surface); }
+.ea-barre { flex-wrap: wrap; row-gap: var(--e-2); }
+.ea-barre .gr-pastilles { order: 1; flex: 1 1 100%; }
+.ea-barre .gr-compte { margin-left: auto; }
+.ea-recaps { flex: none; }
+.ea-recaps .bascule-texte span { font-size: var(--texte-s); }
+.ea-grille { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.ea-grille > .gr > .gr-barre { display: none; }
+.ea-grille > .gr { flex: 1; }
+
+/* Cellules */
+.ea-statut { display: inline-flex; align-items: center; gap: 6px; min-width: 0; vertical-align: middle; }
+.ea-statut small { flex: none; padding: 0 6px; border: 1px solid var(--filet); border-radius: var(--rayon-plein); font-size: var(--texte-xs); line-height: 18px; white-space: nowrap; color: var(--encre-2); }
+.ea-nom { display: block; overflow: hidden; text-overflow: ellipsis; }
+.ea-nom.recap { font-weight: var(--graisse-forte); color: var(--titre); }
+
+/* Décalages */
+.ea-decalages { display: flex; flex-direction: column; gap: var(--e-8); max-width: 1320px; margin: 0 auto; }
+.ea-graphiques { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--e-6); align-items: start; }
+.ea-decalees .gr { overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); }
+.ea-vide { display: grid; place-items: center; min-height: 360px; }
+@media (max-width: 1280px) {
+  .ea-graphiques { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Évolution des décalages d'un couple au suivant */
+.ea-evolution { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-6); align-items: start; }
+@media (max-width: 1280px) {
+  .ea-evolution { grid-template-columns: minmax(0, 1fr); }
+}

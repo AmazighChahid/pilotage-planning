@@ -1,0 +1,71 @@
+/* Écran Rapport (préfixe rp-) : la feuille A4 portrait, blanche dans les deux habillages (jetons --feuille-* de theme.css), mesurée en millimètres pour l'écran comme pour l'impression. */
+
+.rp-bureau { display: flex; justify-content: center; min-width: max-content; padding: var(--e-2) 0 var(--e-8); }
+
+/* Feuille */
+.rp-feuille { display: flex; flex-direction: column; gap: 2.2mm; box-sizing: border-box; width: 210mm; height: 297mm; padding: 9mm 10mm; overflow: hidden; background: var(--feuille-fond); box-shadow: var(--feuille-ombre); font-family: Arial, Helvetica, sans-serif; font-size: 7.5pt; line-height: 1.25; color: var(--feuille-encre); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rp-tete { display: flex; flex: none; align-items: center; gap: 4mm; height: 12mm; }
+.rp-titres { flex: 1; min-width: 0; }
+.rp-tete h1 { overflow: hidden; font-family: Arial, Helvetica, sans-serif; font-size: 13pt; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; letter-spacing: 0; color: var(--feuille-encre); }
+.rp-tete p { font-size: 8pt; color: var(--feuille-encre-2); }
+/* Logos : 30 x 12 mm, image ajustée sans déformation ; vide, un cadre pointillé à l'écran, rien à l'impression */
+.rp-logo { position: relative; display: grid; flex: none; place-items: center; width: 30mm; height: 12mm; }
+.rp-logo-choisir { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: .3mm dashed transparent; border-radius: 1mm; background: none; cursor: pointer; transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.rp-logo-choisir img, .rp-logo > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rp-logo-choisir span { display: inline-flex; align-items: center; gap: 1.5mm; font-size: 7pt; color: var(--feuille-encre-2); }
+.rp-logo.vide .rp-logo-choisir { border-color: var(--feuille-trait); background: var(--feuille-zone); }
+.rp-logo:hover .rp-logo-choisir, .rp-logo.survol .rp-logo-choisir { border-color: var(--feuille-bandeau); }
+.rp-logo.survol .rp-logo-choisir { background: var(--feuille-libelle-fond); }
+.rp-logo-retirer { position: absolute; top: -2.5mm; right: -2.5mm; border-radius: 50%; background: var(--surface); box-shadow: var(--elevation-2); opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.rp-logo:hover .rp-logo-retirer, .rp-logo-retirer:focus-within { opacity: 1; }
+.rp-filet { flex: none; height: 1.2mm; background: var(--feuille-filet); }
+.rp-bandeau { padding: 1.3mm 2mm; background: var(--feuille-bandeau); font-family: Arial, Helvetica, sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: .02em; color: var(--feuille-sur-bandeau); }
+
+/* Identification : libellé au-dessus de la valeur */
+.rp-identification { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5mm; }
+.rp-identification dt { padding: .8mm 1mm; background: var(--feuille-libelle-fond); font-size: 6.5pt; font-weight: 700; color: var(--feuille-encre-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-identification dd { display: -webkit-box; margin: 0; padding: .8mm 1mm 0; overflow: hidden; font-size: 8pt; font-weight: 700; text-align: left; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+/* Six tuiles, colorées par leur statut */
+.rp-tuiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2mm; }
+.rp-tuile { display: flex; flex-direction: column; gap: .6mm; height: 21mm; padding: 1.5mm; overflow: hidden; }
+.rp-tuile span { font-size: 6.5pt; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-tuile b { font-size: 13pt; font-weight: 700; color: var(--feuille-encre); white-space: nowrap; }
+.rp-tuile small { font-size: 6pt; line-height: 1.2; }
+.rp-tuile.conforme, .rp-statut.conforme { background: var(--feuille-conforme-fond); color: var(--feuille-conforme-encre); }
+.rp-tuile.vigilance, .rp-statut.vigilance { background: var(--feuille-vigilance-fond); color: var(--feuille-vigilance-encre); }
+.rp-tuile.alerte, .rp-statut.alerte { background: var(--feuille-alerte-fond); color: var(--feuille-alerte-encre); }
+.rp-tuile.neutre, .rp-statut.neutre { background: var(--feuille-neutre-fond); color: var(--feuille-neutre-encre); }
+
+/* Tableau des indicateurs à gauche, risques à droite */
+.rp-milieu { display: grid; grid-template-columns: 128mm minmax(0, 1fr); gap: 4mm; }
+.rp-milieu > section { display: flex; flex-direction: column; gap: 1.5mm; min-width: 0; }
+.rp-indicateurs { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7pt; }
+.rp-indicateurs th { padding: 1.2mm 1mm; background: var(--feuille-libelle-fond); font-size: 6.5pt; font-weight: 700; text-align: center; color: var(--feuille-encre-2); }
+.rp-indicateurs th:nth-child(1) { width: 44mm; text-align: left; } .rp-indicateurs th:nth-child(2) { width: 15mm; text-align: left; } .rp-indicateurs th:nth-child(3) { width: 16mm; } .rp-indicateurs th:nth-child(4) { width: 17mm; } .rp-indicateurs th:nth-child(5) { width: 19mm; } .rp-indicateurs th:nth-child(6) { width: 17mm; }
+.rp-indicateurs td { height: 5.1mm; padding: 0 1mm; border-bottom: .15mm solid var(--feuille-trait); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-indicateurs td:nth-child(1), .rp-indicateurs td:nth-child(2) { text-align: left; }
+.rp-indicateurs td:nth-child(4) { font-weight: 700; }
+.rp-indicateurs tr.rp-separation td { border-top: .4mm solid var(--feuille-encre); }
+.rp-statut { font-weight: 700; background-clip: padding-box; border-left: .3mm solid var(--feuille-fond); border-right: .3mm solid var(--feuille-fond); }
+.rp-note { font-size: 6pt; color: var(--feuille-encre-2); }
+.rp-risques .rp-zone { flex: 1; }
+
+/* Zones de saisie : fond clair, cadre, texte de la page ; elles ne grandissent pas, la page reste une page */
+.rp-zone { display: block; box-sizing: border-box; width: 100%; min-height: 0; margin: 0; padding: 1mm 1.5mm; border: .2mm solid var(--feuille-trait); border-radius: 0; outline: none; background: var(--feuille-zone); font-family: Arial, Helvetica, sans-serif; font-size: 7.5pt; line-height: 1.25; white-space: pre-wrap; overflow: hidden; resize: none; color: var(--feuille-encre); }
+textarea.rp-zone { cursor: text; transition: border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+textarea.rp-zone:hover { border-color: var(--feuille-encre-2); }
+textarea.rp-zone:focus { border-color: var(--feuille-bandeau); box-shadow: 0 0 0 .6mm var(--feuille-libelle-fond); overflow-y: auto; }
+textarea.rp-zone::placeholder { color: var(--feuille-encre-2); opacity: .7; font-style: italic; }
+
+/* 5. Décisions et suivi */
+.rp-suivi { display: grid; grid-template-columns: 94mm minmax(0, 1fr); gap: 8mm; }
+.rp-suivi h3 { font-family: Arial, Helvetica, sans-serif; font-size: 6.5pt; font-weight: 700; color: var(--feuille-encre-2); }
+.rp-decisions, .rp-engagees { display: flex; flex-direction: column; gap: 1mm; }
+.rp-decision { display: grid; grid-template-columns: 4mm minmax(0, 1fr); align-items: center; gap: 1mm; }
+.rp-decision span { font-size: 8pt; font-weight: 700; }
+.rp-decision .rp-zone { height: 7mm; }
+
+/* Pied : méthode */
+.rp-pied { display: flex; flex-direction: column; gap: .8mm; padding-top: 1mm; border-top: .2mm solid var(--feuille-trait); font-size: 6pt; color: var(--feuille-encre-2); }
+.rp-feuille > .rp-zone:last-child { flex: 1; }

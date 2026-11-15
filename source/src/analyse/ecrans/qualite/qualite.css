@@ -1,0 +1,72 @@
+/* Écran Qualité (préfixe ql-, jetons de theme.css seulement) : liste des indicateurs par famille, détail de l'indicateur choisi, contrôles des liens. */
+
+.ql-onglet { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.ql-indicateurs { display: grid; flex: 1; grid-template-columns: minmax(0, 1.35fr) minmax(420px, 1fr); min-height: 0; }
+
+/* Liste des indicateurs */
+.ql-liste { min-height: 0; overflow-y: auto; padding: 0 var(--e-4) var(--e-8) var(--e-6); border-right: 1px solid var(--filet-doux); }
+.ql-entete, .ql-ligne { display: grid; grid-template-columns: minmax(220px, 1fr) 96px 112px 104px 112px; gap: var(--e-3); align-items: center; }
+.ql-entete { position: sticky; top: 0; z-index: var(--z-collant); padding: 10px var(--e-3) 8px; border-bottom: 1px solid var(--filet); background: var(--fond); font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.ql-famille h3 { margin: var(--e-4) 0 var(--e-1); padding: 0 var(--e-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.ql-ligne { width: 100%; padding: 8px var(--e-3); border: 0; border-radius: var(--rayon-3); background: none; text-align: left; color: var(--encre); transition: background-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.ql-ligne:hover { background: var(--survol); }
+.ql-ligne.choisie { background: var(--selection); box-shadow: inset 3px 0 0 var(--accent); }
+.ql-libelle { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ql-libelle b { font-size: var(--texte-m); font-weight: var(--graisse-moyenne); }
+.ql-libelle small { overflow: hidden; font-size: var(--texte-s); text-overflow: ellipsis; white-space: nowrap; color: var(--encre-3); }
+.ql-libelle small em { margin-right: 6px; font-style: normal; font-weight: var(--graisse-forte); color: var(--accent); }
+.ql-valeur { display: flex; flex-direction: column; gap: 1px; }
+.ql-valeur b { font-size: var(--texte-m); font-weight: var(--graisse-forte); color: var(--titre); }
+.ql-valeur small { font-size: var(--texte-xs); color: var(--encre-3); }
+.ql-absente { font-size: var(--texte-s); color: var(--encre-desactivee); }
+.ql-seuil { font-size: var(--texte-s); color: var(--encre-2); }
+
+/* Détail */
+.ql-detail { display: flex; flex-direction: column; gap: var(--e-5); min-height: 0; overflow-y: auto; padding: var(--e-5) var(--e-6) var(--e-8); }
+.ql-detail-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-4); }
+.ql-detail-tete small { font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--accent); }
+.ql-detail-tete h2 { font-size: var(--texte-xl); line-height: var(--interligne-serre); }
+.ql-chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); }
+.ql-chiffres > div { display: flex; flex-direction: column; gap: 4px; padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.ql-chiffres > div > small { font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ql-chiffres .ql-valeur b, .ql-chiffres > div > b { font-size: var(--texte-l); color: var(--titre); }
+.ql-penalite { font-size: var(--texte-m); color: var(--encre-2); }
+.ql-motif { padding: 8px 12px; border-radius: var(--rayon-3); background: var(--neutre-fond); font-size: var(--texte-m); color: var(--neutre-encre); }
+.ql-commentaire { font-size: var(--texte-m); line-height: var(--interligne); color: var(--encre-2); }
+.ql-section { display: flex; flex-direction: column; gap: var(--e-2); }
+.ql-section > h3 { font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+.ql-section > .bouton { align-self: flex-start; }
+.ql-parametres { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.ql-parametres li { display: flex; align-items: center; gap: var(--e-3); padding: 8px 12px; border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-m); }
+.ql-parametres li:last-child { border-bottom: 0; }
+.ql-parametres li span { flex: 1; color: var(--encre-2); }
+.ql-parametres li b { font-weight: var(--graisse-forte); color: var(--titre); }
+.ql-aide { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 8px var(--e-4); padding: var(--e-3) var(--e-4); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); font-size: var(--texte-m); line-height: var(--interligne); }
+.ql-aide dt { font-weight: var(--graisse-forte); color: var(--encre-2); }
+.ql-aide dd { color: var(--encre); }
+.ql-aide ul { display: flex; flex-direction: column; gap: 2px; padding-left: var(--e-4); list-style: disc; }
+.ql-taches .gr { overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); }
+.ql-aucune { font-size: var(--texte-m); color: var(--encre-3); }
+
+/* Contrôles des liens */
+.ql-controles { display: flex; flex: 1; flex-direction: column; gap: var(--e-4); min-height: 0; padding: var(--e-5) var(--e-6) 0; }
+.ql-cartes { display: grid; flex: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); }
+.ql-carte { display: flex; flex-direction: column; gap: 4px; padding: var(--e-3) var(--e-4); border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); box-shadow: var(--elevation-1); text-align: left; color: var(--encre); transition: border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.ql-carte:hover { border-color: var(--filet-fort); }
+.ql-carte.choisie { border-color: var(--accent-trait); box-shadow: var(--elevation-1), inset 0 3px 0 var(--accent); }
+.ql-carte-tete { display: flex; align-items: center; gap: 6px; font-size: var(--texte-s); font-weight: var(--graisse-moyenne); color: var(--encre-2); }
+.ql-carte b { font-family: var(--police-titre); font-size: var(--texte-2xl); font-weight: var(--graisse-forte); color: var(--titre); }
+.ql-carte small { font-size: var(--texte-s); line-height: 1.4; color: var(--encre-3); }
+.ql-controle-grille { display: flex; flex: 1; flex-direction: column; min-height: 0; margin: 0 calc(-1 * var(--e-6)); border-top: 1px solid var(--filet-doux); }
+.ql-indente { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1380px) {
+  .ql-indicateurs { grid-template-columns: minmax(0, 1fr) minmax(380px, .9fr); }
+  .ql-entete, .ql-ligne { grid-template-columns: minmax(180px, 1fr) 84px 100px 92px 104px; }
+}
+@media (max-width: 1180px) {
+  .ql-indicateurs { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .ql-liste { border-right: 0; border-bottom: 1px solid var(--filet-doux); }
+  .ql-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ql-chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

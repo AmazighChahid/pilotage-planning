@@ -1,0 +1,51 @@
+/* Test d'import filtré (préfixe if-, jetons de theme.css seulement) : dépôts M et M-1, champs lus, valeurs à cocher, aperçu, résultat chargé. */
+html, body, #root { height: auto; min-height: 100%; background: var(--fond); color: var(--encre); font-family: var(--police); }
+.if { max-width: 1280px; margin: 0 auto; padding: var(--e-6) var(--e-6) var(--e-12); }
+.if-tete { display: flex; align-items: flex-start; gap: var(--e-4); margin-bottom: var(--e-6); }
+.if-tete > div { flex: 1; min-width: 0; }
+.if-tete h1 { font-family: var(--police-titre); font-size: var(--texte-2xl); line-height: var(--interligne-serre); }
+.if-tete p { margin-top: var(--e-1); max-width: 80ch; font-size: var(--texte-m); color: var(--encre-3); }
+
+.if-etape { margin-bottom: var(--e-8); }
+.if-etape h2 { display: flex; align-items: baseline; gap: var(--e-3); margin-bottom: var(--e-3); font-size: var(--texte-l); }
+.if-etape h2 > span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--rayon-plein); background: var(--accent-fond); color: var(--accent); font-size: var(--texte-s); }
+.if-etape h2 small { font-size: var(--texte-s); font-weight: var(--graisse-normale); color: var(--encre-3); }
+.if-etape h3 { margin: var(--e-4) 0 var(--e-2); font-size: var(--texte-m); color: var(--encre-2); }
+
+.if-depots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--e-4); }
+.if-depot { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-4); border: 1px dashed var(--filet-fort); border-radius: var(--rayon-4); background: var(--surface); transition: border-color var(--duree-rapide) var(--courbe-entree), background var(--duree-rapide) var(--courbe-entree); }
+.if-depot.survol { border-color: var(--accent); background: var(--accent-fond); }
+.if-depot.refuse { border-color: var(--defavorable); }
+.if-depot-tete { display: flex; align-items: baseline; gap: var(--e-2); }
+.if-depot-tete strong { font-size: var(--texte-l); }
+.if-depot-tete span { font-size: var(--texte-s); color: var(--encre-3); }
+.if-choisir { align-self: flex-start; padding: var(--e-2) var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-2); cursor: pointer; font-size: var(--texte-m); }
+.if-choisir:hover { background: var(--survol); }
+.if-choisir input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.if-choisir:focus-within { outline: 2px solid var(--anneau); outline-offset: 2px; }
+.if-lu { display: grid; grid-template-columns: max-content 1fr; gap: var(--e-1) var(--e-3); font-size: var(--texte-s); }
+.if-lu dt { color: var(--encre-3); }
+.if-lu dd { min-width: 0; overflow-wrap: anywhere; }
+.if-erreur { color: var(--defavorable-encre); }
+.if-recap { font-weight: var(--graisse-forte); }
+.if-avertissements { padding-left: var(--e-4); font-size: var(--texte-xs); color: var(--avertissement-encre); }
+
+.if-grille { display: flex; flex-direction: column; height: 440px; border: 1px solid var(--filet); border-radius: var(--rayon-3); overflow: hidden; }
+.if-grille > * { flex: 1; min-height: 0; }
+.if-barre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin-bottom: var(--e-3); }
+.if-compte { font-size: var(--texte-s); color: var(--encre-3); }
+
+.if-valeurs { width: 100%; max-width: 720px; border-collapse: collapse; font-size: var(--texte-m); }
+.if-valeurs th { padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--filet); background: var(--grille-entete-fond); font-weight: var(--graisse-moyenne); text-align: left; }
+.if-valeurs td { padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--filet-doux); cursor: pointer; }
+.if-valeurs th:nth-child(n + 3), .if-valeurs td:nth-child(n + 3) { width: 130px; text-align: right; font-variant-numeric: tabular-nums; }
+.if-valeurs th:first-child, .if-valeurs td:first-child { width: 40px; }
+.if-valeurs tr:hover td { background: var(--survol); }
+.if-valeurs tr.retenue td { background: var(--accent-fond); }
+.if-valeurs input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+.if-apercu { margin-bottom: var(--e-4); }
+.if-alerte { margin: var(--e-2) 0; padding: var(--e-2) var(--e-3); border-radius: var(--rayon-2); background: var(--avertissement-fond); color: var(--avertissement-encre); font-size: var(--texte-s); }
+.if-note { margin: var(--e-2) 0 var(--e-4); font-size: var(--texte-m); color: var(--encre-2); }
+
+@media (max-width: 720px) { .if { padding: var(--e-4) var(--e-4) var(--e-8); } }

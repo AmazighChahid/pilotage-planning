@@ -1,0 +1,181 @@
+/* Panneau de rattachement : en-tête, onglets des sous-projets, bilan, phases au-dessus et tâches en dessous (volet) ou côte à côte (plein écran). Couleurs : jetons de theme.css. */
+.aff { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); color: var(--encre); font-size: var(--texte-m); }
+.aff-tete { display: flex; align-items: center; gap: var(--e-2); padding: 10px var(--e-3) 6px var(--e-4); }
+.aff-tete h2 { flex: 1; min-width: 0; font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aff > .onglets { padding: 0 var(--e-3); }
+.aff > .onglets .onglet > button[role="tab"] { height: 34px; padding: 0 10px; font-size: var(--texte-s); }
+/* Compte d'un onglet : ses tâches non rattachées */
+.aff > .onglets .onglet-texte em, .aff > .onglets .onglet.choisi .onglet-texte em { background: var(--avertissement-fond); color: var(--avertissement-encre); }
+
+/* Bilan de la source */
+.aff-bilan { display: flex; align-items: center; gap: var(--e-3); min-height: 30px; padding: 4px var(--e-4); border-bottom: 1px solid var(--filet); font-size: var(--texte-s); color: var(--encre-3); white-space: nowrap; }
+.aff-bilan b { font-weight: var(--graisse-forte); color: var(--encre); }
+.aff-bilan-orphelines { display: inline-flex; align-items: center; gap: 4px; height: 22px; margin: 0 -6px; padding: 0 6px; border: 0; border-radius: var(--rayon-2); background: none; color: inherit; font-size: inherit; }
+.aff-bilan-orphelines:hover { background: var(--survol); }
+.aff-bilan-orphelines.alerte, .aff-bilan-orphelines.alerte b { color: var(--avertissement-encre); }
+.aff-bilan-orphelines[aria-pressed="true"] { background: var(--avertissement-fond); }
+.aff-bilan-fichier { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+
+/* Corps : un tiers, phases puis tâches ; plein écran, côte à côte */
+.aff-corps { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(120px, 2fr) minmax(200px, 3fr); }
+.aff.plein .aff-corps { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+.aff-phases, .aff-taches { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.aff-phases { border-bottom: 1px solid var(--filet); }
+.aff.plein .aff-phases { border-bottom: 0; border-right: 1px solid var(--filet); }
+.aff-section-tete { display: flex; align-items: center; gap: var(--e-2); min-height: 40px; padding: 4px var(--e-3) 4px var(--e-4); }
+.aff-section-tete h3 { flex: 1; display: flex; align-items: baseline; gap: 6px; font-size: var(--texte-m); white-space: nowrap; }
+.aff-section-tete h3 em, .aff-groupe em, .aff-etiquette em { font-style: normal; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.aff-aide { font-size: var(--texte-s); color: var(--encre-3); }
+.aff-vide { padding: var(--e-3) var(--e-4); }
+
+/* Liste des éléments */
+.aff-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--e-2) var(--e-2); }
+.aff-element-ligne { display: flex; align-items: center; border-radius: var(--rayon-2); transition: background-color var(--duree-rapide) var(--courbe-entree); }
+.aff-element-ligne:hover { background: var(--survol); }
+.aff-element { display: flex; flex: 1; align-items: center; gap: var(--e-2); min-width: 0; height: 30px; padding: 0 var(--e-2) 0 4px; border: 0; border-radius: var(--rayon-2); background: none; color: var(--encre); font-size: var(--texte-m); text-align: left; }
+.aff-element > .icone, .aff-element-chevron { color: var(--encre-3); }
+.aff-element-chevron { display: grid; flex: none; place-items: center; margin-right: -4px; }
+/* Crayon : paraît au survol de la ligne, au focus clavier et tant que l'édition est ouverte. */
+.aff-crayon { flex: none; margin-right: 2px; opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.aff-element-ligne:hover .aff-crayon, .aff-element:focus-visible + .aff-crayon, .aff-crayon:focus-visible, .aff-crayon.actif { opacity: 1; }
+.aff-element-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aff-element-n { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-s); color: var(--encre-3); }
+.aff-element-vide { flex: none; font-size: var(--texte-s); font-style: italic; color: var(--avertissement-encre); }
+.aff-element-bloc { border-radius: var(--rayon-3); }
+.aff-element-bloc.ouvert { margin: 4px 0; background: var(--accent-fond); box-shadow: inset 0 0 0 1px var(--accent-trait); }
+.aff-element-bloc.ouvert .aff-element { font-weight: var(--graisse-forte); }
+.aff-element-bloc.ouvert .aff-element-ligne:hover { background: none; }
+.aff-groupe { display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; margin-top: 4px; padding: 0 var(--e-2); border: 0; border-top: 1px solid var(--filet-doux); border-radius: 0; background: none; color: var(--encre-2); font-size: var(--texte-s); font-weight: var(--graisse-forte); text-align: left; }
+.aff-groupe:hover { color: var(--encre); }
+.aff-groupe > span { display: grid; place-items: center; }
+.aff-creation { overflow: hidden; padding: 2px 2px var(--e-2); }
+.aff-creation .aff-aide { margin-top: 4px; }
+.aff-creation > .segmente { margin-bottom: 6px; }
+.aff-creation-pied { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+/* Valeurs d'une phase ou d'un jalon saisi : dates et avancement côte à côte, repliés en colonne quand le volet est étroit */
+.aff-valeurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); align-items: end; gap: var(--e-2); margin-top: 6px; }
+.aff-valeurs .champ { gap: 3px; }
+.aff-valeurs .champ-libelle { font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.aff-valeurs .champ-cadre { min-height: 28px; background: var(--surface); }
+.aff-valeurs .bascule { min-height: 28px; }
+.aff-touche { padding: 1px 5px; border: 1px solid var(--filet-fort); border-radius: 4px; font-size: var(--texte-xs); color: var(--encre-3); }
+
+/* Tâches liées de l'élément choisi, dépliées sous lui : N°, nom, bouton pour délier */
+.aff-liees { display: flex; flex-direction: column; gap: 1px; padding: 0 var(--e-2) var(--e-2) 26px; }
+.aff-liee { display: flex; align-items: center; gap: var(--e-2); height: 24px; padding: 0 2px 0 6px; border-radius: var(--rayon-2); font-size: var(--texte-s); }
+.aff-liee:hover { background: var(--surface); }
+.aff-liee b { flex: none; min-width: 3.5ch; font-weight: var(--graisse-forte); text-align: right; color: var(--accent); }
+.aff-liee span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--encre-2); }
+.aff-liee button { display: grid; place-items: center; flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--encre-3); }
+.aff-liee button:hover { background: var(--defavorable-fond); color: var(--defavorable-encre); }
+.aff-liees-vide { padding: 0 var(--e-2) var(--e-2) 32px; }
+
+/* Édition de l'élément choisi */
+.aff-edition-cadre { overflow: hidden; }
+.aff-edition { display: flex; flex-direction: column; gap: 10px; padding: 2px var(--e-2) 10px; }
+.aff-edition .champ { gap: 3px; }
+.aff-edition .champ-libelle, .aff-etiquette { font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.aff-edition .champ-cadre { min-height: 28px; background: var(--surface); }
+.aff-edition .champ-cadre input { height: 26px; font-size: var(--texte-m); }
+.aff-edition-noms { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--e-2); }
+.aff-edition-rang { display: flex; flex-direction: column; gap: 4px; }
+.aff-etiquette { display: flex; align-items: baseline; gap: 6px; }
+.aff-edition-pied { display: flex; align-items: center; gap: 6px; }
+.aff-edition-pied > :last-child { margin-left: auto; }
+
+/* Outils du tableau ; la consigne passe à la ligne plutôt que d'être tronquée */
+.aff-filtre { flex: 1; min-width: 120px; max-width: 280px; }
+.aff-filtre .champ-cadre { min-height: 28px; }
+.aff-filtre .champ-cadre input { height: 26px; font-size: var(--texte-s); }
+.aff-consigne { display: flex; align-items: center; gap: var(--e-2); min-height: 32px; margin: 0 var(--e-3) 6px; padding: 5px 4px 5px 10px; line-height: 1.4; border: 1px dashed var(--filet-fort); border-radius: var(--rayon-3); font-size: var(--texte-s); color: var(--encre-3); }
+.aff-consigne.active { border-style: solid; border-color: var(--accent-trait); background: var(--accent-fond); color: var(--encre-2); }
+.aff-consigne b { color: var(--encre); font-weight: var(--graisse-forte); }
+.aff-consigne-texte { flex: 1; min-width: 0; }
+
+/* Tableau virtualisé : même grille pour l'en-tête et les lignes */
+.aff-table { --colonnes: 46px minmax(0, 1fr) minmax(92px, 32%) 100px; flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 0 0 var(--e-2); }
+.aff-table.plein { --colonnes: 52px minmax(220px, 2fr) 92px 92px 72px minmax(160px, 1fr) 104px; }
+.aff-defile { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: var(--e-2); }
+.aff-ligne { display: grid; grid-template-columns: var(--colonnes); align-items: center; column-gap: 10px; height: 28px; padding: 0 0 0 4px; border-radius: var(--rayon-2); font-size: var(--texte-s); }
+.aff-defile .aff-ligne { position: absolute; top: 0; left: 0; right: 0; cursor: default; user-select: none; }
+.aff-defile .aff-ligne:hover { background: var(--survol); }
+.aff-entete { height: 26px; margin-right: var(--e-2); border-bottom: 1px solid var(--filet); border-radius: 0; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); text-transform: uppercase; letter-spacing: .04em; }
+.aff-ligne .n { text-align: right; white-space: nowrap; color: var(--encre-2); }
+.aff-entete .n { color: var(--encre-3); }
+.aff-nom { position: relative; align-self: stretch; min-width: 0; display: flex; align-items: center; gap: 5px; padding-left: calc(var(--retrait, 0) * var(--pas)); overflow: hidden; white-space: nowrap; }
+.aff-ligne.recap .aff-nom-texte { font-weight: var(--graisse-forte); }
+
+/* Arbre : retrait serré par niveau, traits de niveau continus d'une ligne à l'autre (centrés sous le chevron de l'ancêtre), chevron de repli, numéro WBS, compteur des tâches repliées */
+.aff-table { --pas: 14px; }
+.aff-guide { position: absolute; top: 0; bottom: 0; left: calc(var(--rang) * var(--pas) + 6.5px); width: 1px; background: var(--filet-fort); pointer-events: none; transition: background-color var(--duree-rapide) var(--courbe-entree); }
+.aff-guide.allume { background: var(--accent-trait); }
+.aff-chevron { flex: none; display: grid; place-items: center; width: 14px; height: 20px; margin-right: -1px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--encre-3); }
+button.aff-chevron:hover:not(:disabled) { background: var(--appui); color: var(--encre); }
+button.aff-chevron .icone { transition: transform var(--duree-rapide) var(--courbe-entree); }
+.aff-ligne[aria-expanded="true"] .aff-chevron .icone { transform: rotate(90deg); }
+button.aff-chevron:disabled { cursor: default; opacity: .55; }
+.aff-wbs { flex: none; font-size: var(--texte-xs); color: var(--encre-3); }
+.aff-nom-texte { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.aff-caches { flex: none; padding: 0 5px; border-radius: var(--rayon-plein); background: var(--survol); font-style: normal; font-size: 10.5px; font-weight: var(--graisse-forte); line-height: 16px; color: var(--encre-3); }
+.aff-alerte-cachee { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--avertissement); }
+.aff-ligne.contexte .aff-nom-texte, .aff-ligne.contexte .aff-rattache { color: var(--encre-3); }
+.aff-defile .aff-ligne:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-trait); }
+.aff-defile .aff-ligne > .n:first-child { font-size: var(--texte-xs); color: var(--encre-3); }
+.aff-col-tache { display: flex; align-items: center; gap: var(--e-2); min-width: 0; }
+.aff-niveaux { display: inline-flex; gap: 2px; text-transform: none; letter-spacing: 0; }
+.aff-niveau { min-width: 20px; height: 18px; padding: 0 5px; border: 1px solid var(--filet); border-radius: 4px; background: none; color: var(--encre-3); font-size: 10.5px; font-weight: var(--graisse-forte); line-height: 1; }
+.aff-niveau:hover { border-color: var(--filet-fort); color: var(--encre); }
+.aff-niveau[aria-pressed="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.aff-losange { flex: none; width: 7px; height: 7px; transform: rotate(45deg); border-radius: 1px; background: var(--encre-2); }
+.aff-ligne.liee { background: var(--accent-fond); box-shadow: inset 2px 0 0 var(--accent); }
+.aff-defile .aff-ligne.liee:hover { background: var(--accent-fond); }
+.aff-ligne.choisie, .aff-defile .aff-ligne.choisie:hover { background: var(--selection); box-shadow: inset 2px 0 0 var(--accent-trait); }
+.aff-rattache { min-width: 0; display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; }
+.aff-rattache-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.aff-rattache em { font-style: normal; font-size: var(--texte-xs); color: var(--encre-3); }
+.aff-rattache.heritee { color: var(--encre-3); }
+.aff-rattache.orpheline { color: var(--avertissement-encre); font-weight: var(--graisse-moyenne); }
+.aff-actions { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.aff-lier { height: 20px; min-width: 46px; padding: 0 7px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--encre-3); font-size: var(--texte-xs); font-weight: var(--graisse-forte); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.aff-ligne:hover .aff-lier { border-color: var(--filet-fort); background: var(--surface-2); color: var(--encre); }
+.aff-ligne .aff-lier:hover { border-color: var(--accent); }
+.aff-lier.delier { border-color: var(--accent-trait); background: transparent; color: var(--accent); }
+.aff-lier.delier:hover { border-color: var(--defavorable); background: var(--defavorable-fond); color: var(--defavorable-encre); }
+/* Sans phase choisie, « Rattacher » paraît grisé au survol et au focus de la ligne ; son infobulle dit quoi faire. */
+.aff-lier[aria-disabled="true"] { opacity: 0; cursor: not-allowed; }
+.aff-ligne:hover .aff-lier[aria-disabled="true"], .aff-ligne:focus-within .aff-lier[aria-disabled="true"], .aff-ligne:focus-visible .aff-lier[aria-disabled="true"] { opacity: .5; border-color: var(--filet-fort); background: transparent; color: var(--encre-3); }
+/* « + Phase » (ou « + Jalon ») : au survol et au focus de la ligne, posé à gauche des actions, par-dessus la colonne Phase. */
+.aff-en-phase { position: absolute; top: 50%; right: calc(100% + 4px); display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; border: 1px solid var(--filet-fort); border-radius: 5px; background: var(--surface-2); color: var(--encre); font-size: var(--texte-xs); font-weight: var(--graisse-forte); white-space: nowrap; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree); }
+.aff-en-phase .icone { color: var(--accent); }
+.aff-ligne:hover .aff-en-phase, .aff-ligne:focus-within .aff-en-phase, .aff-ligne:focus-visible .aff-en-phase { opacity: 1; pointer-events: auto; }
+.aff-en-phase:hover { border-color: var(--accent); }
+.aff-actions .aff-plus { width: 22px; height: 22px; opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.aff-ligne:hover .aff-plus, .aff-plus:focus-visible, .aff-plus[aria-expanded="true"] { opacity: 1; }
+
+/* Panneau étroit (300 à 520 px) : le nom des tâches garde la place, la phase se réduit, les actions (« + Phase », « Rattacher ») ne paraissent que sur la ligne survolée, choisie ou au clavier ; titre, bilan et édition s'adaptent. */
+.aff { container: aff / inline-size; }
+.aff-titre-court, .aff-taille-icone { display: none; }
+@container aff (max-width: 520px) {
+  .aff-taille-texte { display: none; }
+  .aff-taille-icone { display: contents; }
+  .aff-tete { padding-left: var(--e-3); }
+  .aff-bilan { flex-wrap: wrap; column-gap: 10px; row-gap: 0; padding: 4px var(--e-3); }
+  .aff-bilan-fichier { display: none; }
+  .aff-section-tete { flex-wrap: wrap; padding-left: var(--e-3); }
+  .aff-taches .aff-filtre { order: 3; flex: 1 1 100%; max-width: none; }
+  .aff-table { --colonnes: 32px minmax(0, 1fr) minmax(0, 22%); --pas: 10px; }
+  .aff-nom { gap: 4px; }
+  .aff-wbs { font-size: 10px; letter-spacing: -.02em; }
+  .aff-caches { padding: 0 4px; font-size: 10px; }
+  .aff-col-titre { display: none; }
+  .aff-ligne { column-gap: 6px; }
+  .aff-defile .aff-actions { position: absolute; top: 0; right: 0; bottom: 0; padding: 0 2px 0 14px; border-radius: 0 var(--rayon-2) var(--rayon-2) 0; background: linear-gradient(to right, transparent, var(--surface) 12px); opacity: 0; pointer-events: none; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+  .aff-ligne:hover .aff-actions, .aff-ligne.choisie .aff-actions, .aff-ligne:focus-within .aff-actions { opacity: 1; pointer-events: auto; }
+  .aff-actions .aff-plus { opacity: 1; }
+  .aff-defile .aff-en-phase { position: static; transform: none; }
+}
+@container aff (max-width: 400px) {
+  .aff-titre-long { display: none; }
+  .aff-titre-court { display: inline; }
+  .aff-edition-noms { grid-template-columns: minmax(0, 1fr); }
+}

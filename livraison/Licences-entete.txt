@@ -1,0 +1,12 @@
+MASTER PLAN {VERSION}  -  licences des composants embarqués
+
+Master plan lui-même est sous licence Apache 2.0 : texte complet dans
+« Source\LICENSE », mentions de propriété dans « Source\NOTICE ».
+
+« Master plan.html » embarque les composants libres listés ci-dessous, chacun
+sous sa propre licence, reproduite en entier.
+
+Le lecteur des fichiers .mpp est repris de mpp-viewer, lui-même dérivé de MPXJ.
+Il est sous licence LGPL 2.1 ou ultérieure : ses sources, telles qu'elles sont
+embarquées, sont jointes dans le dossier « lecteur-mpp-LGPL », avec sa licence
+(LICENSE) et sa notice (NOTICE).

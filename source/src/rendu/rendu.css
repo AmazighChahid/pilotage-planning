@@ -1,0 +1,17 @@
+/* Rendu d'une scène à l'écran : cibles de survol, contour de sélection, focus au clavier, contenu de l'infobulle. */
+.scene { display: block; overflow: visible; user-select: none; }
+
+/* Cible de survol : la boîte du groupe, élargie par un trait jusqu'à 24 px d'écran au moins, quel que soit le zoom ; rien n'est peint, pointer-events: all la rend sensible. */
+.scene-cible { fill: none; stroke: none; vector-effect: non-scaling-stroke; stroke-width: max(0px, calc(24px - var(--m) * var(--echelle) * 1px)); pointer-events: all; }
+/* Focus au clavier : la cible se dessine en contour d'accent (un groupe SVG ne porte pas d'anneau). */
+.scene [data-bulle] { outline: none; }
+.scene [data-bulle]:focus-visible > .scene-cible { stroke: var(--accent); stroke-width: 2px; }
+
+/* Contour des groupes sélectionnés : net à tout zoom. */
+.scene-selection { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
+
+/* Infobulle : titre, puis une grille libellé / valeur, la valeur en avant. */
+.scene-bulle-titre { margin-bottom: var(--e-2); font-weight: var(--graisse-forte); color: var(--titre); }
+.scene-bulle dl { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-3); margin: 0; }
+.scene-bulle dt { color: var(--encre-3); font-size: var(--texte-s); align-self: baseline; }
+.scene-bulle dd { margin: 0; color: var(--encre); font-weight: var(--graisse-moyenne); font-variant-numeric: tabular-nums; align-self: baseline; }

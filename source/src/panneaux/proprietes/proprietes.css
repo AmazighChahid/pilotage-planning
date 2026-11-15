@@ -1,0 +1,143 @@
+/* Panneaux du graphique, des règles et des gabarits : réglages serrés pour un panneau étroit (un quart à un tiers de l'écran), jamais de défilement horizontal. Couleurs : jetons de theme.css seulement. */
+
+/* Panneau : contrôles ramenés à 28 px, texte de 13 px */
+.pp-panneau { display: flex; flex-direction: column; min-width: 0; font-size: var(--texte-m); container-type: inline-size; }
+.pp-panneau .champ { gap: 4px; }
+.pp-panneau .champ-cadre { min-height: var(--controle-petit); padding: 0 8px; border-radius: var(--rayon-2); }
+.pp-panneau .champ-cadre input, .pp-panneau .liste-declencheur { height: 26px; }
+.pp-panneau .liste-declencheur { margin: 0 -8px; padding: 0 8px; }
+.pp-panneau .champ-cadre:has(textarea) { padding-top: 4px; padding-bottom: 4px; }
+.pp-panneau .champ-aide { font-size: var(--texte-xs); }
+.pp-panneau .bascule { gap: 8px; }
+.pp-panneau .bascule-texte small { font-size: var(--texte-xs); line-height: 1.3; }
+.pp-panneau .segmente { max-width: 100%; }
+.pp-panneau .segmente.petit button { padding: 0 8px; }
+.pp-panneau .vide.compact { padding: var(--e-6) var(--e-3); }
+
+/* Onglets : grille de pastilles qui se replie sur plusieurs rangs, collée en haut du panneau */
+.pp-onglets { position: sticky; top: 0; z-index: var(--z-collant); padding: var(--e-2) var(--e-2) var(--e-2); background: var(--surface); border-bottom: 1px solid var(--filet-doux); }
+.pp-onglets .onglets { width: 100%; }
+.pp-onglets .onglets-liste { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px; overflow: visible; }
+.pp-onglets .onglet > button[role="tab"] { width: 100%; height: 26px; padding: 0 8px; font-size: var(--texte-s); }
+.pp-onglets .onglet { flex: 1; min-width: 0; }
+.pp-onglets .onglet-texte { gap: 6px; min-width: 0; }
+.pp-onglets .onglet-texte em { padding: 0 5px; }
+.pp-corps { display: flex; flex-direction: column; gap: var(--e-1); padding: var(--e-2) var(--e-3) var(--e-6); min-width: 0; }
+
+/* Sections et rangées */
+.pp-section { display: flex; flex-direction: column; gap: 6px; padding: var(--e-2) 0 var(--e-3); border-bottom: 1px solid var(--filet-doux); min-width: 0; }
+.pp-section:last-child { border-bottom: 0; }
+.pp-section > header { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); min-height: 26px; }
+.pp-section > header h3 { font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .07em; text-transform: uppercase; color: var(--encre-3); }
+.pp-section > header .bascule-texte { font-size: var(--texte-s); color: var(--encre-2); }
+.pp-section-corps { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pp-rang { display: grid; grid-template-columns: minmax(78px, 34%) minmax(0, 1fr); align-items: center; gap: var(--e-2); min-height: var(--controle-petit); min-width: 0; }
+.pp-rang.pleine { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.pp-libelle { overflow: hidden; font-size: var(--texte-s); color: var(--encre-2); text-overflow: ellipsis; white-space: nowrap; }
+.pp-valeur { display: flex; flex-direction: column; min-width: 0; }
+.pp-valeur > .segmente { align-self: flex-start; }
+.pp-note { font-size: var(--texte-s); line-height: 1.35; color: var(--encre-3); }
+.pp-bascules { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px var(--e-3); padding: 2px 0; }
+.pp-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pp-duo.large { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.pp-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pp-bilan { font-size: var(--texte-s); color: var(--encre-2); }
+.pp-bilan strong { color: var(--encre); font-size: var(--texte-m); }
+.pp-compte { min-width: 22px; padding: 1px 6px; border-radius: var(--rayon-plein); background: var(--survol); font-size: var(--texte-xs); font-weight: var(--graisse-forte); text-align: center; color: var(--encre-2); }
+
+/* Petite carte d'un niveau (couloir, niveau d'axe) */
+.pp-carte, .pp-niveau { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-creuse); min-width: 0; }
+.pp-niveau { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 6px; padding: 4px 6px; }
+.pp-niveau .bascule-texte { min-width: 10px; font-weight: var(--graisse-forte); color: var(--encre-2); }
+.pp-niveau.eteint .champ { opacity: .5; }
+.pp-carte-tete { display: flex; align-items: center; justify-content: space-between; margin: -2px -4px -2px 0; font-size: var(--texte-s); font-weight: var(--graisse-forte); color: var(--encre-2); }
+
+/* Colonnes de texte : champ et retrait, puis titre et largeur */
+.pp-colonne { display: grid; grid-template-columns: minmax(0, 1fr) 96px 28px; align-items: center; gap: 6px; padding: 6px 4px 6px 8px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-creuse); }
+.pp-colonne > * { min-width: 0; }
+.pp-colonne > :nth-child(1) { grid-column: 1 / 3; }
+.pp-colonne > :nth-child(3) { grid-column: 1; }
+.pp-colonne > :nth-child(4) { grid-column: 2 / 4; }
+
+/* Choix de couleur : pastille et code */
+.pp-couleur { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; height: var(--controle-petit); padding: 0 10px 0 4px; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--champ-fond); color: var(--encre); font-size: var(--texte-s); font-variant-numeric: tabular-nums; align-self: flex-start; transition: border-color var(--duree-rapide) var(--courbe-entree); }
+.pp-couleur:hover, .pp-couleur[aria-expanded="true"] { border-color: var(--filet-fort); }
+.pp-couleur.compact { width: var(--controle-petit); padding: 3px; justify-content: center; }
+.pp-couleur-texte { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-pastille { flex: none; width: 20px; height: 20px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--filet-fort); }
+.pp-couleur.compact .pp-pastille { width: 100%; height: 100%; }
+.pp-pastille[data-vide] { background: repeating-linear-gradient(135deg, var(--surface-3) 0 4px, var(--filet) 4px 5px); }
+.pp-carte-couleur { width: 236px; padding: 10px; }
+.pp-nuancier { display: flex; flex-direction: column; gap: 8px; }
+.pp-nuancier-titre { display: block; margin-bottom: 4px; font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.pp-nuances { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.pp-nuance { aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--filet-fort); transition: transform var(--duree-rapide) var(--courbe-entree); }
+.pp-nuance:hover { transform: scale(1.12); }
+.pp-nuance[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface-3), 0 0 0 4px var(--accent); }
+.pp-nuancier-pied { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: start; }
+.pp-nuancier-pied .champ-cadre { min-height: var(--controle-petit); }
+.pp-nuancier-pied .champ-cadre input { height: 26px; font-variant-numeric: tabular-nums; }
+.pp-natif { display: grid; place-items: center; width: var(--controle-petit); height: var(--controle-petit); padding: 0; border: 1px dashed var(--filet-fort); border-radius: var(--rayon-2); background: none; color: var(--encre-2); }
+.pp-natif:hover { color: var(--encre); border-color: var(--accent); }
+.pp-natif-champ { position: absolute; width: 0; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.pp-nuancier-actions { display: flex; justify-content: space-between; gap: 6px; margin: 0 -4px -4px; }
+
+/* Champ de date du navigateur dans un cadre de champ */
+.champ-cadre input.pp-date { color-scheme: inherit; font-variant-numeric: tabular-nums; }
+.champ-cadre input.pp-date::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+
+/* Tuiles à aperçu : formes, motifs, symboles */
+.pp-tuiles { display: grid; gap: 4px; }
+.pp-tuile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; height: 32px; padding: 3px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-2); background: var(--surface-creuse); color: var(--encre-2); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.pp-tuiles.legendees .pp-tuile { height: 47px; }
+.pp-tuile:hover { border-color: var(--filet-fort); background: var(--survol); }
+.pp-tuile[aria-checked="true"] { border-color: var(--accent); background: var(--accent-fond); color: var(--encre); }
+/* L'aperçu se pose sur le fond de la page (--pp-fond-page, posé par le panneau) : une couleur sombre y reste lisible dans les deux habillages */
+.pp-tuile-apercu { display: grid; place-items: center; align-self: stretch; height: 100%; border-radius: 3px; background: var(--pp-fond-page); }
+.pp-tuiles.legendees .pp-tuile-apercu { flex: none; height: 20px; }
+.pp-tuile-nom { max-width: 100%; overflow: hidden; font-size: var(--texte-xs); text-overflow: ellipsis; white-space: nowrap; }
+.pp-apercu { display: block; flex: none; overflow: visible; }
+
+/* Témoin du style par défaut, en tête des onglets Barres et Jalons : sur fond de page clair */
+.pp-temoin { display: flex; align-items: center; gap: 12px; height: 52px; margin-top: 4px; padding: 0 14px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); }
+.pp-temoin span { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Natures : poignée, couleur, nom, nombre, retrait */
+.pp-natures { display: flex; flex-direction: column; gap: 4px; }
+.pp-nature { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 2px 2px 2px 0; border-radius: var(--rayon-2); background: var(--surface); }
+.pp-nature:hover { background: var(--survol); }
+.rg-poignee { display: grid; place-items: center; width: 16px; height: 26px; color: var(--encre-3); cursor: grab; touch-action: none; }
+.rg-poignee:active { cursor: grabbing; }
+
+/* Palette ordonnée et palettes proposées */
+.pp-palette { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pp-palette-liste { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; overflow: hidden; }
+.pp-palette-case { flex: none; cursor: grab; }
+.pp-palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; }
+.pp-proposee { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px 8px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-creuse); color: var(--encre-2); font-size: var(--texte-s); text-align: left; transition: border-color var(--duree-rapide) var(--courbe-entree); }
+.pp-proposee:hover { border-color: var(--filet-fort); color: var(--encre); }
+.pp-proposee[aria-pressed="true"] { border-color: var(--accent); color: var(--encre); background: var(--accent-fond); }
+.pp-bande { display: flex; height: 12px; overflow: hidden; border-radius: 3px; }
+.pp-bande span { flex: 1; }
+
+/* Légende : entrées */
+.pp-entrees { display: flex; flex-direction: column; gap: 4px; }
+.pp-entree { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.pp-entree-apercu { display: grid; place-items: center; height: 26px; border-radius: var(--rayon-2); }
+.pp-entree.masquee .pp-entree-apercu, .pp-entree.masquee .champ { opacity: .45; }
+
+/* Logo */
+.pp-logo { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: var(--e-3); }
+.pp-logo-cadre { display: grid; place-items: center; height: 48px; padding: 4px; border: 1px dashed var(--filet-fort); border-radius: var(--rayon-2); font-size: var(--texte-xs); color: var(--encre-3); }
+.pp-logo-cadre img { max-width: 100%; max-height: 40px; object-fit: contain; }
+.pp-logo-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Panneau étroit (sa largeur minimale, 280 px) : libellé au-dessus du contrôle, niveaux d'axe et logo sur deux rangs ; rien ne dépasse ni ne se tronque */
+@container (max-width: 330px) {
+  .pp-rang { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .pp-niveau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-niveau > .bascule { grid-column: 1 / -1; }
+  .pp-logo { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pp-nature { gap: 4px; }
+  .pp-nature .champ-cadre { padding: 0 6px; }
+}

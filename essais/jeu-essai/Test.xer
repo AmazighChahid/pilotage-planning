@@ -1,0 +1,152 @@
+ERMHDR	20.12	2026-11-20	Project	admin	admin	dbxDatabaseNoName	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1	2	$	.	,	#1.1	(#1.1)	US Dollar	USD	3	1
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	acct_id	orig_proj_id	source_proj_id	base_type_id	clndr_id	sum_base_proj_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	last_checksum	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	plan_end_date	scd_end_date	add_date	last_tasksum_date	fcst_start_date	def_duration_type	task_code_prefix	guid	def_qty_type	add_by_name	web_local_root_path	proj_url	def_rate_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	task_code_prefix_flag	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	last_fin_dates_id	fintmpl_id	last_baseline_update_date	cr_external_key	apply_actuals_date	last_schedule_date	location_id	loaded_scope_level	export_flag	new_fin_dates_id	baselines_to_export	baseline_names_to_export	next_data_date	close_period_flag	sum_refresh_date	trsrcsum_loaded	sumtask_loaded
+%R	1	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Drtn	PROJECT					1		1000	10	10	0	100		0	0.0000	2026-11-19 17:00	2026-01-05 08:00			2026-11-19 21:21			DT_FixedRate	A	elxOiOROEfG7+iguiWS2zQ	QT_Hour	admin			COST_PER_QTY	N	Y	TT_Task	N	CT_TotFloat	Y	Y	Y	Y	N	N	SL_Taskrsrc								7	N								
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	1	Y	Standard				CA_Base	7	35	140	1680	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	2	N	Unnamed Resource		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	3	N	Chef de projet		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	4	N	Maîtrise d'œuvre		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	5	N	Acheteur		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	6	N	Bureau d'études		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	7	N	Fournisseur		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	8	N	Entreprise GC		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	9	N	Entreprise montage		1		CA_Rsrc	7	35	140	1680	Y	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%R	10	N	Calendrier de référence de Microsoft Project 98				CA_Base	7	35	140	1680	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||3()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||4()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||5()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||6()((0||0(f|12:00|s|09:00)())(0||1(f|18:00|s|14:00)())))(0||7()())))(0||Exceptions()())))
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_outer_depend_type	sched_open_critical_flag	sched_lag_early_start_flag	sched_retained_logic	sched_setplantoforecast	sched_float_type	sched_calendar_on_relationship_lag	sched_use_expect_end_flag	sched_progress_override	level_float_thrs_cnt	level_outer_assign_flag	level_outer_assign_priority	level_over_alloc_pct	level_within_float_flag	level_keep_sched_date_flag	level_all_rsrc_flag	sched_use_project_end_date_for_float	enable_multiple_longest_path_calc	limit_multiple_longest_path_calc	max_multiple_longest_path	use_total_float_multiple_longest_paths	key_activity_for_multiple_longest_paths	LevelPriorityList
+%R	1	1	SD_Both	N	Y	Y	N	FT_Min	rcal_Predecessor	Y	N	1	N	5	25	N	Y	Y	Y	N	Y	10	Y		priority_type,ASC_BY_FIELD/ASC
+%T	PROJWBS
+%F	wbs_id	proj_id	obs_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	phase_id	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	ann_dscnt_rate_pct	dscnt_period_type	indep_remain_work_qty	anticip_start_date	anticip_end_date	ev_compute_type	ev_etc_compute_type	guid	tmpl_guid	plan_open_state
+%R	0	1		0	1	Y	Y	WS_Open	0	Planning test — projet type			6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	elxOiuROEfG7+iguiWS2zQ		
+%R	1	1		1	1	N	Y	WS_Open	1	Avant-projet sommaire (APS)		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU+9+RUEfG7+iguiWS2zQ		
+%R	7	1		7	1	N	Y	WS_Open	2	Avant-projet détaillé (APD)		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/EORUEfG7+iguiWS2zQ		
+%R	12	1		12	1	N	Y	WS_Open	3	Dossier de consultation (DCE)		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/I+RUEfG7+iguiWS2zQ		
+%R	17	1		17	1	N	Y	WS_Open	4	Études d'exécution		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/N+RUEfG7+iguiWS2zQ		
+%R	22	1		22	1	N	Y	WS_Open	5	Approvisionnement		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/S+RUEfG7+iguiWS2zQ		
+%R	27	1		27	1	N	Y	WS_Open	6	Réalisation		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/X+RUEfG7+iguiWS2zQ		
+%R	32	1		32	1	N	Y	WS_Open	7	Essais et mise en service		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/duRUEfG7+iguiWS2zQ		
+%R	35	1		35	1	N	Y	WS_Open	8	Réception		0	6	0.88	0.0000	0.0000			0			EC_Cmp_pct	EE_PF_cpi	2CU/gORUEfG7+iguiWS2zQ		
+%T	RSRC
+%F	rsrc_id	parent_rsrc_id	clndr_id	role_id	shift_id	user_id	pobs_id	guid	rsrc_seq_num	email_addr	employee_code	office_phone	other_phone	rsrc_name	rsrc_short_name	rsrc_title_name	def_qty_per_hr	cost_qty_type	ot_factor	active_flag	auto_compute_act_flag	def_cost_qty_link_flag	ot_flag	curr_id	unit_id	rsrc_type	location_id	rsrc_notes	load_tasks_flag	level_flag	last_checksum
+%R	1		3					2CU+++RUEfG7+iguiWS2zQ	1					Chef de projet	RESOURCE-1		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	2		4					2CU/BeRUEfG7+iguiWS2zQ	2					Maîtrise d'œuvre	RESOURCE-2		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	3		5					2CU/LORUEfG7+iguiWS2zQ	3					Acheteur	RESOURCE-3		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	4		6					2CU/PORUEfG7+iguiWS2zQ	4					Bureau d'études	RESOURCE-4		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	5		7					2CU/VORUEfG7+iguiWS2zQ	5					Fournisseur	RESOURCE-5		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	6		8					2CU/ZORUEfG7+iguiWS2zQ	6					Entreprise GC	RESOURCE-6		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%R	7		9					2CU/b+RUEfG7+iguiWS2zQ	7					Entreprise montage	RESOURCE-7		1	QT_Hour		Y	Y	Y	N	1		RT_Labor					
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	max_qty_per_hr	cost_per_qty	start_date	shift_period_id	cost_per_qty2	cost_per_qty3	cost_per_qty4	cost_per_qty5
+%R	1	1	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	2	2	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	3	3	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	4	4	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	5	5	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	6	6	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	7	7	1	0.0000	1984-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	rsrc_id	total_float_hr_cnt	free_float_hr_cnt	remain_drtn_hr_cnt	act_work_qty	remain_work_qty	target_work_qty	target_drtn_hr_cnt	target_equip_qty	act_equip_qty	remain_equip_qty	cstr_date	act_start_date	act_end_date	late_start_date	late_end_date	expect_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	cstr_type	priority_type	suspend_date	resume_date	float_path	float_path_order	guid	tmpl_guid	cstr_date2	cstr_type2	driving_path_flag	act_this_per_work_qty	act_this_per_equip_qty	external_early_start_date	external_late_end_date	create_date	update_date	create_user	update_user	location_id
+%R	2	1	1		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	1.1	Lancement du projet		0	0	0	0	0	0	0	0	0	0		2026-01-05 08:00	2026-01-05 08:00	2026-01-05 08:00	2026-01-05 08:00		2026-01-05 08:00	2026-01-05 08:00								PT_Normal		2026-01-05 08:00			2CU++eRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	3	1	1		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	1.2	Recueil des besoins et programme		0	0	0	70	0	0	70	0	0	0		2026-01-05 09:00	2026-01-16 18:00	2026-01-05 09:00	2026-01-16 18:00		2026-01-05 09:00	2026-01-16 18:00								PT_Normal		2026-01-16 18:00			2CU+/uRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	4	1	1		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	1.3	Études APS		0	0	0	140	0	0	140	0	0	0		2026-01-19 09:00	2026-02-13 18:00	2026-01-19 09:00	2026-02-13 18:00		2026-01-19 09:00	2026-02-13 18:00								PT_Normal		2026-02-13 18:00			2CU/AuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	5	1	1		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	1.4	Estimation APS		0	0	0	35	0	0	35	0	0	0		2026-02-16 09:00	2026-02-20 18:00	2026-02-16 09:00	2026-02-20 18:00		2026-02-16 09:00	2026-02-20 18:00								PT_Normal		2026-02-20 18:00			2CU/CORUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	6	1	1		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	1.5	Validation APS		0	0	0	0	0	0	0	0	0	0		2026-02-20 18:00	2026-02-20 18:00	2026-02-20 18:00	2026-02-20 18:00		2026-02-20 18:00	2026-02-20 18:00								PT_Normal		2026-02-20 18:00			2CU/DORUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	8	1	7		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	2.1	Études APD		0	0	0	210	0	0	210	0	0	0		2026-02-23 09:00	2026-04-03 18:00	2026-02-23 09:00	2026-04-03 18:00		2026-02-23 09:00	2026-04-03 18:00								PT_Normal		2026-04-03 18:00			2CU/EuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	9	1	7		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	2.2	Estimation APD		0	0	0	35	0	0	35	0	0	0		2026-04-06 09:00	2026-04-10 18:00	2026-04-06 09:00	2026-04-10 18:00		2026-04-06 09:00	2026-04-10 18:00								PT_Normal		2026-04-10 18:00			2CU/FuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	10	1	7		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	2.3	Dossier d'autorisations		0	0	0	105	0	0	105	0	0	0		2026-04-06 09:00	2026-04-24 18:00	2026-04-06 09:00	2026-04-24 18:00		2026-04-06 09:00	2026-04-24 18:00								PT_Normal		2026-04-24 18:00			2CU/GuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	11	1	7		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	2.4	Validation APD		0	0	0	0	0	0	0	0	0	0		2026-04-24 18:00	2026-04-24 18:00	2026-04-24 18:00	2026-04-24 18:00		2026-04-24 18:00	2026-04-24 18:00								PT_Normal		2026-04-24 18:00			2CU/HuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	13	1	12		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	3.1	Rédaction du DCE (CCTP, DPGF)		0	0	0	140	0	0	140	0	0	0		2026-04-27 09:00	2026-05-22 18:00	2026-04-27 09:00	2026-05-22 18:00		2026-04-27 09:00	2026-05-22 18:00								PT_Normal		2026-05-22 18:00			2CU/JeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	14	1	12		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	3.2	Consultation des entreprises		0	0	0	175	0	0	175	0	0	0		2026-05-25 09:00	2026-06-26 18:00	2026-05-25 09:00	2026-06-26 18:00		2026-05-25 09:00	2026-06-26 18:00								PT_Normal		2026-06-26 18:00			2CU/KeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	15	1	12		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	3.3	Analyse des offres		0	0	0	105	0	0	105	0	0	0		2026-06-29 09:00	2026-07-17 18:00	2026-06-29 09:00	2026-07-17 18:00		2026-06-29 09:00	2026-07-17 18:00								PT_Normal		2026-07-17 18:00			2CU/L+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	16	1	12		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	3.4	Passation des marchés		0	0	0	0	0	0	0	0	0	0		2026-07-17 18:00	2026-07-17 18:00	2026-07-17 18:00	2026-07-17 18:00		2026-07-17 18:00	2026-07-17 18:00								PT_Normal		2026-07-17 18:00			2CU/M+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	18	1	17		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	4.1	Plans d'exécution		0	0	0	266	0	0	266	0	0	0		2026-07-20 09:00	2026-09-09 18:00	2026-07-20 09:00	2026-09-09 18:00		2026-07-20 09:00	2026-09-09 18:00								PT_Normal		2026-09-09 18:00			2CU/OeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	19	1	17		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	4.2	Synthèse		0	0	0	105	0	0	105	0	0	0		2026-09-10 09:00	2026-09-30 18:00	2026-09-10 09:00	2026-09-30 18:00		2026-09-10 09:00	2026-09-30 18:00								PT_Normal		2026-09-30 18:00			2CU/P+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	20	1	17		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	4.3	Visa des plans EXE		0	0	0	70	0	0	70	0	0	0		2026-10-01 09:00	2026-10-14 18:00	2026-10-01 09:00	2026-10-14 18:00		2026-10-01 09:00	2026-10-14 18:00								PT_Normal		2026-10-14 18:00			2CU/Q+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	21	1	17		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	4.4	Bon pour exécution		0	0	0	0	0	0	0	0	0	0		2026-10-14 18:00	2026-10-14 18:00	2026-10-14 18:00	2026-10-14 18:00		2026-10-14 18:00	2026-10-14 18:00								PT_Normal		2026-10-14 18:00			2CU/R+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	23	1	22		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	5.1	Commande des équipements longs délais		0	0	0	35	0	0	35	0	0	0		2026-07-20 09:00	2026-07-24 18:00	2026-07-20 09:00	2026-07-24 18:00		2026-07-20 09:00	2026-07-24 18:00								PT_Normal		2026-07-24 18:00			2CU/TeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	24	1	22		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	5.2	Fabrication des équipements		0	0	0	490	0	0	490	0	0	0		2026-07-27 09:00	2026-10-30 18:00	2026-07-27 09:00	2026-10-30 18:00		2026-07-27 09:00	2026-10-30 18:00								PT_Normal		2026-10-30 18:00			2CU/UeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	25	1	22		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	5.3	Livraison sur site		0	0	0	35	0	0	35	0	0	0		2026-11-02 09:00	2026-11-06 18:00	2026-11-02 09:00	2026-11-06 18:00		2026-11-02 09:00	2026-11-06 18:00								PT_Normal		2026-11-06 18:00			2CU/V+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	26	1	22		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	5.4	Équipements livrés		0	0	0	0	0	0	0	0	0	0		2026-11-06 18:00	2026-11-06 18:00	2026-11-06 18:00	2026-11-06 18:00		2026-11-06 18:00	2026-11-06 18:00								PT_Normal		2026-11-06 18:00			2CU/W+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	28	1	27		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Complete	6.1	Installation de chantier		0	0	0	70	0	0	70	0	0	0		2026-10-15 09:00	2026-10-28 18:00	2026-10-15 09:00	2026-10-28 18:00		2026-10-15 09:00	2026-10-28 18:00								PT_Normal		2026-10-28 18:00			2CU/YeRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	29	1	27		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_Active	6.2	Génie civil		0	0	241.5	108.5	241.5	0	350	0	0	0		2026-10-29 09:00		2026-10-29 09:00	2027-01-06 18:00		2026-10-29 09:00	2027-01-06 18:00								PT_Normal		2026-11-19 14:30			2CU/Z+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	30	1	27		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	6.3	Montage des équipements		0	0	280	0	280	0	280	0	0	0				2027-01-07 09:00	2027-03-03 18:00		2027-01-07 09:00	2027-03-03 18:00								PT_Normal					2CU/a+RUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	31	1	27		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	6.4	Raccordements		0	0	140	0	140	0	140	0	0	0				2027-03-04 09:00	2027-03-31 18:00		2027-03-04 09:00	2027-03-31 18:00								PT_Normal					2CU/cuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	33	1	32		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	7.1	Essais		0	0	105	0	105	0	105	0	0	0				2027-04-01 09:00	2027-04-21 18:00		2027-04-01 09:00	2027-04-21 18:00								PT_Normal					2CU/eORUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	34	1	32		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	7.2	Mise en service		0	0	70	0	70	0	70	0	0	0				2027-04-22 09:00	2027-05-05 18:00		2027-04-22 09:00	2027-05-05 18:00								PT_Normal					2CU/fORUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	36	1	35		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	8.1	Opérations préalables à la réception		0	0	35	0	35	0	35	0	0	0				2027-05-06 09:00	2027-05-12 18:00		2027-05-06 09:00	2027-05-12 18:00								PT_Normal					2CU/guRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	37	1	35		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	8.2	Réception des ouvrages		0	0	0	0	0	0	0	0	0	0				2027-05-13 09:00	2027-05-13 09:00		2027-05-12 18:00	2027-05-12 18:00								PT_Normal					2CU/huRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	38	1	35		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	8.3	Levée des réserves		0	0	140	0	140	0	140	0	0	0				2027-05-13 09:00	2027-06-09 18:00		2027-05-13 09:00	2027-06-09 18:00								PT_Normal					2CU/iuRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%R	39	1	35		0	N	1	N	Y	CP_Drtn	TT_Rsrc	DT_FixedRate	TK_NotStart	8.4	Fin de projet		0	0	0	0	0	0	0	0	0	0				2027-06-09 18:00	2027-06-09 18:00		2027-06-09 18:00	2027-06-09 18:00								PT_Normal					2CU/juRUEfG7+iguiWS2zQ				N	0	0			2026-11-19 21:07				
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt	comments	float_path	aref	arls
+%R	1	3	2	1	1	PR_FS	0				
+%R	2	4	3	1	1	PR_FS	0				
+%R	3	5	4	1	1	PR_FS	0				
+%R	4	6	5	1	1	PR_FS	0				
+%R	5	8	6	1	1	PR_FS	0				
+%R	6	9	8	1	1	PR_FS	0				
+%R	7	10	8	1	1	PR_FS	0				
+%R	8	11	9	1	1	PR_FS	0				
+%R	9	11	10	1	1	PR_FS	0				
+%R	10	13	11	1	1	PR_FS	0				
+%R	11	14	13	1	1	PR_FS	0				
+%R	12	15	14	1	1	PR_FS	0				
+%R	13	16	15	1	1	PR_FS	0				
+%R	14	18	16	1	1	PR_FS	0				
+%R	15	19	18	1	1	PR_FS	0				
+%R	16	20	19	1	1	PR_FS	0				
+%R	17	21	20	1	1	PR_FS	0				
+%R	18	23	16	1	1	PR_FS	0				
+%R	19	24	23	1	1	PR_FS	0				
+%R	20	25	24	1	1	PR_FS	0				
+%R	21	26	25	1	1	PR_FS	0				
+%R	22	28	21	1	1	PR_FS	0				
+%R	23	29	28	1	1	PR_FS	0				
+%R	24	30	29	1	1	PR_FS	0				
+%R	25	30	26	1	1	PR_FS	0				
+%R	26	31	30	1	1	PR_FS	0				
+%R	27	33	31	1	1	PR_FS	0				
+%R	28	34	33	1	1	PR_FS	0				
+%R	29	36	34	1	1	PR_FS	0				
+%R	30	37	36	1	1	PR_FS	0				
+%R	31	38	37	1	1	PR_FS	0				
+%R	32	39	38	1	1	PR_FS	0				
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	cost_qty_link_flag	role_id	acct_id	rsrc_id	pobs_id	skill_level	remain_qty	target_qty	remain_qty_per_hr	target_lag_drtn_hr_cnt	target_qty_per_hr	act_ot_qty	act_reg_qty	relag_drtn_hr_cnt	ot_factor	cost_per_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost	act_start_date	act_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	rollup_dates_flag	target_crv	remain_crv	actual_crv	ts_pend_act_end_flag	guid	rate_type	act_this_per_cost	act_this_per_qty	curv_id	rsrc_type	cost_per_qty_source_type	create_user	create_date	has_rsrchours	taskrsrc_sum_id
+%R	3	2	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-01-05 08:00	2026-01-05 08:00							Y				N	2CU+/eRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	5	3	1	Y			1			0	70	1	0	1	0	70					0.0000	0.0000	0.0000	2026-01-05 09:00	2026-01-16 18:00							Y				N	2CU/AeRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	7	4	1	Y			2			0	140	1	0	1	0	140					0.0000	0.0000	0.0000	2026-01-19 09:00	2026-02-13 18:00							Y				N	2CU/B+RUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	9	5	1	Y			2			0	35	1	0	1	0	35					0.0000	0.0000	0.0000	2026-02-16 09:00	2026-02-20 18:00							Y				N	2CU/C+RUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	11	6	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-02-20 18:00	2026-02-20 18:00							Y				N	2CU/D+RUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	14	8	1	Y			2			0	210	1	0	1	0	210					0.0000	0.0000	0.0000	2026-02-23 09:00	2026-04-03 18:00							Y				N	2CU/FeRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	16	9	1	Y			2			0	35	1	0	1	0	35					0.0000	0.0000	0.0000	2026-04-06 09:00	2026-04-10 18:00							Y				N	2CU/GeRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	18	10	1	Y			2			0	105	1	0	1	0	105					0.0000	0.0000	0.0000	2026-04-06 09:00	2026-04-24 18:00							Y				N	2CU/HeRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	20	11	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-04-24 18:00	2026-04-24 18:00							Y				N	2CU/IuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	23	13	1	Y			2			0	140	1	0	1	0	140					0.0000	0.0000	0.0000	2026-04-27 09:00	2026-05-22 18:00							Y				N	2CU/KORUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	25	14	1	Y			3			0	175	1	0	1	0	175					0.0000	0.0000	0.0000	2026-05-25 09:00	2026-06-26 18:00							Y				N	2CU/LuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	27	15	1	Y			2			0	105	1	0	1	0	105					0.0000	0.0000	0.0000	2026-06-29 09:00	2026-07-17 18:00							Y				N	2CU/MuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	29	16	1	Y			3			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-07-17 18:00	2026-07-17 18:00							Y				N	2CU/NuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	32	18	1	Y			4			0	266	1	0	1	0	266					0.0000	0.0000	0.0000	2026-07-20 09:00	2026-09-09 18:00							Y				N	2CU/PuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	34	19	1	Y			4			0	105	1	0	1	0	105					0.0000	0.0000	0.0000	2026-09-10 09:00	2026-09-30 18:00							Y				N	2CU/QuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	36	20	1	Y			2			0	70	1	0	1	0	70					0.0000	0.0000	0.0000	2026-10-01 09:00	2026-10-14 18:00							Y				N	2CU/RuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	38	21	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-10-14 18:00	2026-10-14 18:00							Y				N	2CU/SuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	41	23	1	Y			3			0	35	1	0	1	0	35					0.0000	0.0000	0.0000	2026-07-20 09:00	2026-07-24 18:00							Y				N	2CU/UORUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	43	24	1	Y			5			0	490	1	0	1	0	490					0.0000	0.0000	0.0000	2026-07-27 09:00	2026-10-30 18:00							Y				N	2CU/VuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	45	25	1	Y			5			0	35	1	0	1	0	35					0.0000	0.0000	0.0000	2026-11-02 09:00	2026-11-06 18:00							Y				N	2CU/WuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	47	26	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000	2026-11-06 18:00	2026-11-06 18:00							Y				N	2CU/XuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	50	28	1	Y			6			0	70	1	0	1	0	70					0.0000	0.0000	0.0000	2026-10-15 09:00	2026-10-28 18:00							Y				N	2CU/ZuRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	52	29	1	Y			6			241.5	350	1	0	1	0	108.5					0.0000	0.0000	0.0000	2026-10-29 09:00								Y				N	2CU/auRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	54	30	1	Y			7			280	280	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/ceRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	56	31	1	Y			7			140	140	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/deRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	59	33	1	Y			7			105	105	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/e+RUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	61	34	1	Y			4			70	70	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/f+RUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	64	36	1	Y			2			35	35	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/heRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	66	37	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/ieRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	68	38	1	Y			7			140	140	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/jeRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%R	70	39	1	Y			1			0	0	1	0	1	0	0					0.0000	0.0000	0.0000									Y				N	2CU/keRUEfG7+iguiWS2zQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc		2026-11-19 21:07		
+%E

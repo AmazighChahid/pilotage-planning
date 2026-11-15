@@ -1,0 +1,35 @@
+/* Panneau des éléments masqués (mq-) : résumé, puis une section par cause, chaque ligne avec son geste. Couleurs : jetons de theme.css. */
+.mq { display: flex; flex-direction: column; color: var(--encre); font-size: var(--texte-m); }
+.mq-resume { display: flex; align-items: center; gap: var(--e-3); min-height: 32px; padding: 6px var(--e-4); border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-s); color: var(--encre-3); white-space: nowrap; }
+.mq-resume b { font-weight: var(--graisse-forte); color: var(--encre); }
+.mq-resume .alerte, .mq-resume .alerte b { color: var(--avertissement-encre); }
+.mq-section { display: flex; flex-direction: column; gap: 4px; padding: 10px var(--e-3) 10px var(--e-4); }
+.mq-section + .mq-section { border-top: 1px solid var(--filet-doux); }
+.mq-section > header { display: flex; align-items: center; gap: var(--e-2); min-height: 26px; }
+.mq-section h3 { flex: 1; display: flex; align-items: baseline; gap: 6px; font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.mq-section h3 em { font-style: normal; font-weight: var(--graisse-forte); }
+.mq-aide { margin-bottom: 2px; font-size: var(--texte-s); color: var(--encre-3); }
+.mq-ligne { display: flex; align-items: center; gap: var(--e-2); min-height: 36px; padding: 0 0 0 4px; border-radius: var(--rayon-2); }
+.mq-ligne:hover { background: var(--survol); }
+.mq-ligne.compacte { min-height: 28px; }
+.mq-source { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-xs); color: var(--encre-3); }
+.mq-ligne > .bouton { flex: none; }
+.mq-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 0; border: 0; background: none; color: inherit; text-align: left; }
+.mq-nom { display: flex; align-items: center; gap: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-detail { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-xs); color: var(--encre-3); }
+.mq .mp-teinte:not(.sans) { box-shadow: 0 0 0 1px var(--filet-fort); }
+.mq-raison.retouche { color: var(--encre); }
+.mq-raison.regle { color: var(--info-encre); }
+.mq-raison.filtre { color: var(--avertissement-encre); }
+.mq-numero { flex: none; min-width: 28px; text-align: right; font-size: var(--texte-s); color: var(--encre-3); }
+.mq-losange { flex: none; width: 7px; height: 7px; transform: rotate(45deg); border-radius: 1px; background: var(--encre-2); }
+.mq-groupe { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.mq-groupe h4 { display: flex; align-items: center; gap: var(--e-2); min-height: 26px; font-size: var(--texte-m); color: var(--encre); }
+.mq-groupe h4 > em { font-style: normal; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.mq-groupe h4 > .mq-raison { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-groupe h4 .bouton { margin-left: auto; }
+.mq-groupe h4 .pastille { height: 20px; padding: 0 7px 0 5px; font-size: var(--texte-xs); }
+.mq-taches li { display: flex; align-items: center; gap: var(--e-2); height: 24px; padding-left: 4px; font-size: var(--texte-s); color: var(--encre-2); }
+.mq-taches .mq-nom { min-width: 0; }
+.mq-plus { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; height: 24px; margin-left: 2px; padding: 0 6px; border: 0; border-radius: var(--rayon-2); background: none; color: var(--accent); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); }
+.mq-plus:hover { background: var(--survol); }

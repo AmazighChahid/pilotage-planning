@@ -1,0 +1,90 @@
+MASTER PLAN {VERSION}  -  construit le {DATE}
+
+Le planning directeur d'une page, à partir de vos plannings MS Project,
+Primavera P6 ou Excel : un couloir par sous-projet, tenu à jour d'une échéance
+à l'autre.
+
+
+OUVRIR L'OUTIL
+
+1. Copiez ce dossier où vous voulez sur votre poste (Documents, Bureau...).
+2. Double-cliquez sur « Lancer Master plan.vbs » : l'outil s'ouvre dans une
+   fenêtre d'application Microsoft Edge.
+3. Au premier lancement, le lanceur propose un raccourci « Master plan » dans
+   le menu Démarrer et sur le Bureau : répondez Oui pour relancer l'outil
+   d'un clic, Non pour passer toujours par le lanceur. La question ne revient
+   que si vous déplacez ce dossier.
+
+Si Windows ou l'antivirus refuse le lanceur, double-cliquez sur
+« Source\Master plan.html » : l'outil s'ouvre dans votre navigateur, à
+l'identique.
+
+Rien à installer, aucun droit d'administrateur, aucune connexion : tout
+l'outil tient dans le fichier « Master plan.html ». Le raccourci pointe vers
+ce dossier : rien n'est copié ailleurs.
+
+
+CE QU'IL FAUT
+
+- Windows avec Microsoft Edge ou Google Chrome récent.
+- Un écran d'au moins 960 px de large.
+- Vos plannings : .mpp (Project 2010 et suivants), XML MS Project,
+  .xer Primavera P6, Excel ou CSV.
+
+
+PREMIERS PAS
+
+- « Essayer avec l'exemple » ouvre un planning directeur de quatre sous-projets.
+- Déposez vos plannings sur la page pour créer le vôtre.
+- F1 : l'aide.  Touche ? : les raccourcis.  Ctrl+K : toutes les commandes.
+
+
+VOS DONNÉES
+
+- Les plannings sont lus dans le navigateur : rien ne quitte votre poste.
+- Votre travail s'enregistre dans un fichier « .masterplan », là où vous le
+  choisissez. C'est ce fichier qu'on s'échange d'un poste à l'autre.
+- Brouillons, documents récents et préférences restent sur chaque poste :
+  ils ne suivent pas ce dossier.
+
+Tout retirer : supprimez ce dossier, les raccourcis « Master plan » du menu
+Démarrer et du Bureau, et le dossier %LOCALAPPDATA%\MasterPlan (brouillons,
+documents récents, préférences).
+
+
+SI CE DOSSIER VIENT D'UN MAIL OU D'UN TÉLÉCHARGEMENT
+
+Avant d'extraire l'archive : clic droit sur le .zip, Propriétés, cochez
+« Débloquer », puis OK. Sans cela, Windows peut afficher un avertissement à
+l'ouverture du lanceur.
+
+
+METTRE L'OUTIL À JOUR
+
+Remplacez le dossier « Source » par celui de la nouvelle version : le
+raccourci reste valable. Vos fichiers « .masterplan » restent lisibles.
+
+
+CONTENU DU DOSSIER
+
+Lancer Master plan.vbs    le lanceur
+Lisez-moi.txt             ce texte
+Source\
+  Master plan.html        l'outil
+  icone.ico               icône du raccourci
+  LICENSE                 licence Apache 2.0 de l'outil
+  NOTICE                  propriété, auteur, composants tiers
+  CHANGELOG.md            journal des versions
+  Licences\               licences des composants libres embarqués et
+                          sources du lecteur .mpp (LGPL)
+
+LICENCE
+
+Master plan - Copyright 2025-2026 ABII (Artificial and Business Intelligence
+Industry), SAS, SIREN 849 614 557. Auteur : Jonathan Benabdallah. Licence Apache 2.0 : usage,
+modification et redistribution libres, à condition de conserver la mention
+de propriété, le fichier NOTICE et la licence (Source\LICENSE). Le lecteur
+.mpp embarqué garde sa licence LGPL ; ses sources sont dans Source\Licences.
+Dans l'outil : menu Aide, « À propos de Master plan ».
+
+Contact : Jonathan Benabdallah

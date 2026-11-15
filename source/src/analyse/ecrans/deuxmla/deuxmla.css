@@ -1,0 +1,149 @@
+/* Écran 2MLA (préfixe dm-, jetons de theme.css seulement) : liste des séances, revue éditable (tâches nouvelles, dates précédentes, « Fait », colonnes ajoutées), bilan, Pareto et suivi, fiche synthèse, causes, création et relecture. */
+
+.dm-ecran { display: flex; flex: 1; min-height: 0; }
+.dm-seances { display: flex; flex: none; flex-direction: column; gap: var(--e-2); width: 236px; padding: var(--e-4) var(--e-3); overflow-y: auto; border-right: 1px solid var(--filet-doux); background: var(--surface); }
+.dm-seances h2 { display: flex; align-items: baseline; gap: var(--e-2); padding: 0 var(--e-2); font-size: var(--texte-s); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.dm-seances h2 em { font-style: normal; color: var(--encre-2); }
+.dm-seances ul { display: flex; flex-direction: column; gap: 4px; }
+.dm-seance { display: flex; align-items: center; gap: 2px; border: 1px solid transparent; border-radius: var(--rayon-3); transition: background-color var(--duree-rapide) var(--courbe-entree), border-color var(--duree-rapide) var(--courbe-entree); }
+.dm-seance:hover { background: var(--survol); }
+.dm-seance.ouverte { border-color: var(--accent-trait); background: var(--accent-fond); box-shadow: inset 3px 0 0 var(--signal); }
+.dm-seance-corps { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; padding: var(--e-2) var(--e-3); border: 0; background: none; text-align: left; color: var(--encre); }
+.dm-seance-corps b { font-size: var(--texte-m); }
+.dm-seance-corps small { overflow: hidden; font-size: var(--texte-s); text-overflow: ellipsis; white-space: nowrap; color: var(--encre-3); }
+.dm-seance-taux { display: flex; gap: var(--e-2); font-size: var(--texte-xs); color: var(--encre-2); }
+.dm-seance > .bouton-icone-seul { opacity: 0; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.dm-seance:hover > .bouton-icone-seul, .dm-seance:focus-within > .bouton-icone-seul { opacity: 1; }
+.dm-seances-vide { padding: var(--e-2); font-size: var(--texte-s); color: var(--encre-3); }
+.dm-principal { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.dm-contenu { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; }
+.dm-alerte { display: flex; flex: none; align-items: center; gap: var(--e-3); padding: var(--e-2) var(--e-6); border-bottom: 1px solid var(--avertissement); background: var(--avertissement-fond); font-size: var(--texte-m); color: var(--encre); }
+.dm-alerte > .icone { color: var(--avertissement); }
+.dm-alerte > span { flex: 1; }
+.dm-erreur { font-size: var(--texte-s); color: var(--defavorable-encre); }
+.dm-plein, .dm-revue { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+/* Cellules éditables de la revue */
+.dm-cel { display: inline-flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; height: 26px; padding: 0 8px; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface); font: inherit; font-size: var(--texte-s); white-space: nowrap; color: var(--encre); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.dm-cel:hover { border-color: var(--filet-fort); }
+.dm-cel:focus-visible { outline: none; box-shadow: var(--anneau); }
+.dm-rep { min-width: 64px; font-weight: var(--graisse-forte); }
+.dm-rep small { font-size: 9px; font-weight: var(--graisse-moyenne); letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.dm-rep.oui { border-color: var(--favorable); background: var(--favorable-fond); color: var(--favorable-encre); }
+.dm-rep.non { border-color: var(--defavorable); background: var(--defavorable-fond); color: var(--defavorable-encre); }
+.dm-rep.na { border-color: var(--neutre); background: var(--neutre-fond); color: var(--neutre-encre); }
+.dm-rep.sans { border-style: dashed; color: var(--encre-3); }
+.dm-rep.proposee { border-style: dashed; background: transparent; font-weight: var(--graisse-moyenne); }
+.dm-cause { justify-content: space-between; width: 100%; }
+.dm-cause > span { overflow: hidden; text-overflow: ellipsis; }
+.dm-cause.sans { color: var(--encre-3); }
+.dm-cause.a-donner { border-color: var(--defavorable); color: var(--defavorable-encre); }
+.dm-cause.hors { border-style: dashed; font-style: italic; }
+.dm-crit { width: 100%; }
+.dm-crit.critique { border-color: var(--defavorable); color: var(--defavorable-encre); }
+.dm-crit.sous-critique { border-color: var(--avertissement); color: var(--avertissement-encre); }
+.dm-crit.sans { color: var(--encre-3); }
+.dm-date { width: 100%; justify-content: flex-start; font-variant-numeric: tabular-nums; color-scheme: dark light; }
+.dm-date.reprise, .dm-precedent { background: var(--cellule-modifiee-fond); box-shadow: inset 3px 0 0 var(--cellule-modifiee-trait); }
+.dm-texte { width: 100%; justify-content: flex-start; text-overflow: ellipsis; }
+.dm-texte::placeholder { color: var(--encre-desactivee); }
+/* Infobulle d'une réponse : une ligne par date jugée, l'état en dernier ; plus large que l'infobulle d'un bouton (couche hors de la grille). */
+.infobulle:has(.dm-jugement) { max-width: 460px; }
+.dm-jugement { display: flex; flex-direction: column; gap: 4px; }
+.dm-jugement > :last-child:not(:first-child) { color: var(--sur-sombre-encre-2); }
+/* Tableau des dates jugées, sans bordure : D / F, version précédente → version revue, écart coloré ; les notes dessous, en retrait. */
+.dm-jugement-table { border-collapse: collapse; margin-bottom: 2px; }
+.dm-jugement-table th, .dm-jugement-table td { padding: 2px 6px; text-align: left; vertical-align: baseline; white-space: nowrap; }
+.dm-jugement-table :is(th, td):first-child { padding-left: 0; }
+.dm-jugement-table :is(th, td):last-child { padding-right: 0; text-align: right; }
+.dm-jugement-table thead th { padding-bottom: 4px; font-weight: var(--graisse-forte); }
+.dm-jugement-table small { display: block; font-size: var(--texte-xs); font-weight: var(--graisse-moyenne); color: var(--sur-sombre-encre-2); }
+.dm-jugement-table tbody th { font-weight: var(--graisse-forte); color: var(--sur-sombre-encre-2); }
+.dm-jugement-table :is(th, td)[aria-hidden] { padding: 2px; color: var(--sur-sombre-encre-2); }
+.dm-ecart { font-weight: var(--graisse-forte); }
+.dm-ecart.favorable { color: var(--sur-sombre-favorable); }
+.dm-ecart.avertissement { color: var(--sur-sombre-avertissement); }
+.dm-ecart.defavorable { color: var(--sur-sombre-defavorable); }
+.dm-ecart.neutre { color: var(--sur-sombre-encre-2); }
+.dm-jugement-table ~ span { color: var(--sur-sombre-encre-2); }
+.dm-avancement { display: inline-flex; align-items: center; gap: var(--e-2); font-size: var(--texte-s); }
+.dm-evolution { display: inline-flex; align-items: center; gap: var(--e-1); overflow: hidden; white-space: nowrap; }
+.dm-evolution small { overflow: hidden; font-size: var(--texte-xs); color: var(--encre-3); text-overflow: ellipsis; }
+/* Tâches supprimées depuis la version précédente : liste en lecture seule. */
+.dm-supprimees { display: flex; flex-direction: column; gap: var(--e-2); width: 520px; }
+.dm-supprimees p { margin: 0; font-size: var(--texte-s); color: var(--encre-3); }
+.dm-supprimees ul { display: flex; flex-direction: column; gap: 2px; max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.dm-supprimees li { display: grid; grid-template-columns: 56px 64px minmax(0, 1fr) auto; gap: var(--e-2); align-items: center; padding: 4px 0; border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-s); }
+.dm-supprimees li span:nth-child(3) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-precedent { display: block; overflow: hidden; padding: 4px 8px; border-radius: var(--rayon-2); font-size: var(--texte-s); text-overflow: ellipsis; white-space: nowrap; }
+.dm-coche { width: 26px; padding: 0; }
+.dm-coche.cochee { border-color: var(--accent); background: var(--accent-plein); color: var(--sur-accent); }
+/* Tâche nouvelle (R-nouvelle-2mla) : pastille devant le nom ; ses réponses barrées, hors des taux. */
+.dm-nom { display: inline-flex; align-items: center; gap: var(--e-2); min-width: 0; max-width: 100%; }
+.dm-nom > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-nom > [data-essai="nouvelle"] { flex: none; }
+.dm-rep.hors-taux { border-style: dotted; opacity: .6; text-decoration: line-through; }
+/* Début et fin du planning : leurs dates précédentes au survol (A69). */
+.dm-date-planning { border-bottom: 1px dotted var(--filet-fort); cursor: help; }
+.dm-date-planning:focus-visible { outline: none; border-radius: var(--rayon-1); box-shadow: var(--anneau); }
+/* « Fait » déclaré par le titulaire (A72). */
+.dm-fait { min-width: 56px; }
+.dm-fait.sans { border-style: dashed; color: var(--encre-3); }
+.dm-fait.oui { border-color: var(--favorable); background: var(--favorable-fond); color: var(--favorable-encre); }
+.dm-fait.non { border-color: var(--neutre); background: var(--neutre-fond); color: var(--neutre-encre); }
+/* Colonnes ajoutées (R-colonnes-2mla) : lecture seule ; leur réglage. */
+.dm-ajoutee { display: block; overflow: hidden; font-size: var(--texte-s); text-overflow: ellipsis; white-space: nowrap; color: var(--encre-2); }
+.dm-reglage-colonnes { display: flex; flex-direction: column; gap: var(--e-3); width: 360px; }
+.dm-reglage-colonnes p { margin: 0; font-size: var(--texte-s); color: var(--encre-3); }
+.dm-reglage-colonnes ul { display: flex; flex-direction: column; gap: var(--e-2); max-height: 360px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.dm-reglage-colonnes > .bouton { align-self: flex-end; }
+
+/* Bilan, Pareto et suivi */
+.dm-bilan, .dm-suivi, .dm-causes { display: flex; flex-direction: column; gap: var(--e-6); max-width: 1280px; width: 100%; margin: 0 auto; padding: var(--e-5) var(--e-6) var(--e-8); }
+.dm-definitions { display: flex; align-items: center; gap: var(--e-2); font-size: var(--texte-s); color: var(--encre-3); }
+.dm-graphiques { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-6); }
+.dm-jauge { flex: none; width: 150px; }
+.dm-tableau { overflow-x: auto; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.dm-tableau table { width: 100%; border-collapse: collapse; font-size: var(--texte-s); }
+.dm-tableau th, .dm-tableau td { height: 32px; padding: 0 var(--e-3); border-bottom: 1px solid var(--filet-doux); text-align: right; white-space: nowrap; }
+.dm-tableau th:first-child, .dm-tableau td:last-child { text-align: left; }
+.dm-tableau thead th { background: var(--grille-entete-fond); font-weight: var(--graisse-forte); color: var(--encre-2); }
+.dm-tableau tbody th { font-weight: var(--graisse-moyenne); color: var(--encre); }
+.dm-tableau tr.depasse { background: var(--defavorable-fond); }
+.dm-causes-liste { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--filet); border-radius: var(--rayon-4); background: var(--surface); }
+.dm-cause-ligne { display: grid; grid-template-columns: 220px minmax(0, 1fr) 90px auto; gap: var(--e-3); align-items: center; padding: 6px var(--e-4); border-bottom: 1px solid var(--filet-doux); }
+.dm-cause-ligne.nouvelle { border: 1px dashed var(--filet-fort); border-radius: var(--rayon-4); }
+.dm-usages { font-size: var(--texte-s); color: var(--encre-3); }
+
+/* Fiche synthèse */
+.dm-fiche { display: grid; flex: 1; grid-template-columns: minmax(420px, 1fr) minmax(0, 1.3fr); gap: var(--e-6); min-height: 0; padding: var(--e-5) var(--e-6) var(--e-6); }
+.dm-fiche-saisie { display: flex; flex-direction: column; gap: var(--e-6); min-height: 0; overflow-y: auto; padding-right: var(--e-2); }
+.dm-voyants { display: flex; flex-direction: column; gap: var(--e-2); }
+.dm-voyants li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); }
+.dm-voyant-nom { display: inline-flex; align-items: center; gap: var(--e-2); font-size: var(--texte-m); border-bottom: 1px dotted var(--filet-fort); cursor: help; }
+.dm-regle { display: flex; flex-direction: column; gap: 4px; max-width: 360px; font-size: var(--texte-s); }
+.dm-transmissions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.dm-fiche-champs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.dm-fiche-champs > :nth-child(-n + 2) { grid-column: 1 / -1; }
+.dm-fiche-apercu { display: flex; flex-direction: column; gap: var(--e-3); min-height: 0; }
+.dm-fiche-actions { display: flex; align-items: center; gap: var(--e-2); }
+.dm-fiche-actions > span { flex: 1; font-size: var(--texte-s); color: var(--encre-3); }
+.dm-fiche-page { width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: top; border-radius: var(--rayon-3); box-shadow: var(--elevation-3); background: #FFFFFF; }
+
+/* Création, relecture */
+.dm-nouvelle { display: flex; flex-direction: column; gap: var(--e-4); }
+.dm-nouvelle-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-3); }
+.dm-perimetre { display: flex; flex-direction: column; gap: var(--e-2); }
+.dm-apercu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); min-height: 40px; padding: var(--e-2) var(--e-3); border-radius: var(--rayon-3); background: var(--surface-creuse); font-size: var(--texte-m); color: var(--encre-2); }
+.dm-apercu b { color: var(--titre); }
+.dm-nouvelle-pied { display: flex; justify-content: flex-end; gap: var(--e-2); }
+.dm-relecture { display: flex; flex-direction: column; gap: var(--e-4); max-height: 60vh; overflow-y: auto; }
+.dm-relecture h4 { margin-bottom: var(--e-2); font-size: var(--texte-m); }
+.dm-relecture-liste { display: flex; flex-direction: column; border: 1px solid var(--filet); border-radius: var(--rayon-3); }
+.dm-relecture-liste li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--e-3); align-items: center; min-height: 32px; padding: 0 var(--e-3); border-bottom: 1px solid var(--filet-doux); font-size: var(--texte-s); }
+.dm-relecture-champs { display: flex; flex-wrap: wrap; gap: 4px; }
+@media (max-width: 1280px) {
+  .dm-fiche { grid-template-columns: 1fr; overflow-y: auto; }
+  .dm-graphiques { grid-template-columns: 1fr; }
+}
+.dm-retiree { flex: none; padding: 0 5px; border-radius: var(--rayon-plein); background: var(--neutre-fond); font-size: 10px; font-style: normal; color: var(--neutre-encre); }

@@ -1,0 +1,96 @@
+/* Écran Gantt de l'analyse : barre de réglages, bandeau chiffré, canevas de Master plan, panneau de droite (volets de l'analyse et panneaux de Master plan), graphiques de provisions. Couleurs : jetons de theme.css ; les pastilles de couleur de ligne portent les couleurs de la page. */
+
+.gt { position: relative; display: flex; flex: 1; flex-direction: column; height: 100%; min-width: 0; min-height: 0; background: var(--fond); }
+/* Recherche de la cible, dans la tête de l'écran Gantt de l'étude. */
+.an-gt-cible { width: min(380px, 40vw); }
+
+/* Barre de réglages : une rangée compacte, qui passe à la ligne si la fenêtre est étroite ; rien n'y est caché. */
+.gt-barre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1); flex: none; min-height: 44px; padding: var(--e-1) var(--e-3); border-bottom: 1px solid var(--filet); background: var(--surface); }
+.gt-barre .bouton { white-space: nowrap; }
+.gt-titre { display: flex; align-items: center; gap: var(--e-2); min-width: 0; max-width: 300px; color: var(--encre); }
+.gt-titre > .icone { flex: none; color: var(--accent); }
+.gt-titre > b { overflow: hidden; font-size: var(--texte-m); font-weight: var(--graisse-forte); white-space: nowrap; text-overflow: ellipsis; }
+.gt-filet { flex: none; width: 1px; height: 20px; margin: 0 var(--e-2); background: var(--filet-fort); }
+.gt-groupe { display: flex; align-items: center; gap: var(--e-1); flex: none; transition: opacity var(--duree-rapide) var(--courbe-entree); }
+.gt-groupe.eteint { opacity: .45; pointer-events: none; }
+.gt-etiquette { margin-right: var(--e-1); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); color: var(--encre-3); }
+.gt-barre .bouton.gt-actif { background: var(--accent-fond); color: var(--accent); }
+.gt-fin { display: flex; align-items: center; gap: var(--e-1); flex: none; margin-left: auto; }
+
+/* Pastilles des neuf couleurs de ligne : elles montrent la couleur de la page, cernée par l'habillage. */
+.gt-pastille { flex: none; width: 18px; height: 18px; padding: 0; border: 2px solid var(--surface); border-radius: var(--rayon-plein); box-shadow: 0 0 0 1px var(--filet-fort); cursor: pointer; transition: transform var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.gt-pastille:hover:not(:disabled) { transform: scale(1.18); box-shadow: 0 0 0 1px var(--accent); }
+.gt-pastille:active:not(:disabled) { transform: scale(.94); }
+.gt-pastille:focus-visible { outline: none; box-shadow: var(--anneau); }
+.gt-pastille:disabled { opacity: .4; cursor: default; }
+.gt-pastille.sans { margin-left: var(--e-1); border-style: dashed; border-color: var(--encre-3); }
+
+/* Bandeau « Planning au … ». */
+.gt-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-5); flex: none; padding: var(--e-2) var(--e-4); border-bottom: 1px solid var(--filet-doux); background: var(--surface-2); font-size: var(--texte-s); color: var(--encre-2); }
+.gt-bandeau > span { display: inline-flex; align-items: center; gap: var(--e-1); white-space: nowrap; }
+.gt-bandeau b { font-weight: var(--graisse-forte); color: var(--encre); }
+.gt-bandeau i { flex: none; width: 14px; height: 8px; margin-right: 2px; border-radius: 2px; }
+.gt-mention { padding: 1px var(--e-2); border-radius: var(--rayon-plein); background: var(--info-fond); color: var(--info-encre); }
+
+/* Outils de Master plan, page, panneau de droite. */
+.gt-outils { flex: none; border-bottom: 1px solid var(--filet-doux); background: var(--surface-2); }
+.gt-corps { position: relative; display: flex; flex: 1; min-height: 0; }
+.gt-page { position: relative; flex: 1; min-width: 0; overflow: hidden; background: var(--surface-creuse); }
+.gt-vide { display: grid; place-items: center; height: 100%; padding: var(--e-6); }
+.gt-droite { position: relative; display: flex; flex: none; justify-content: flex-end; height: 100%; overflow: hidden; border-left: 1px solid var(--filet); background: var(--surface); }
+.gt-droite > .separateur { position: absolute; top: 0; bottom: 0; left: 0; }
+.gt-droite-cadre { display: flex; flex: none; flex-direction: column; height: 100%; }
+.gt-droite-tete { display: flex; align-items: center; gap: var(--e-2); flex: none; height: 40px; padding: 0 var(--e-2) 0 var(--e-4); border-bottom: 1px solid var(--filet-doux); }
+.gt-droite-tete > .icone { color: var(--accent); }
+.gt-droite-tete h2 { flex: 1; margin: 0; font-size: var(--texte-m); letter-spacing: 0; }
+.gt-droite-corps { flex: 1; min-height: 0; overflow: auto; }
+
+/* Volets de l'analyse. */
+.gt-volet { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3) var(--e-4) var(--e-6); }
+.gt-resume { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.gt-resume p { margin: 0; font-size: var(--texte-m); color: var(--encre-2); }
+.gt-resume b { color: var(--encre); }
+.gt-note { margin: 0; font-size: var(--texte-s); color: var(--encre-3); }
+.gt-phase { display: flex; flex-direction: column; gap: 2px; padding-top: var(--e-2); border-top: 1px solid var(--filet-doux); }
+.gt-phase > header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); margin-bottom: var(--e-1); }
+.gt-phase h3 { margin: 0; font-size: var(--texte-m); }
+.gt-phase > header span { font-size: var(--texte-xs); color: var(--encre-3); white-space: nowrap; }
+.gt-tache { padding: var(--e-1) var(--e-2); border-radius: var(--rayon-2); transition: background-color var(--duree-rapide) var(--courbe-entree); }
+.gt-tache:hover { background: var(--survol); }
+.gt-tache[data-provision="true"] { background: var(--defavorable-fond); }
+
+.gt-carte { display: flex; flex-direction: column; gap: var(--e-3); padding: var(--e-3); border: 1px solid var(--filet); border-radius: var(--rayon-3); background: var(--surface-2); }
+.gt-carte > header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-3); }
+.gt-carte h3 { margin: 0; font-size: var(--texte-m); }
+.gt-carte > header p { margin: 2px 0 0; font-size: var(--texte-xs); color: var(--encre-3); }
+.gt-liste { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.gt-liste > li { display: flex; align-items: center; gap: var(--e-2); padding: 2px var(--e-1); border-radius: var(--rayon-2); }
+.gt-liste > li:hover, .gt-liste > li.courant { background: var(--survol); }
+.gt-liste > li.courant { box-shadow: inset 2px 0 0 var(--accent); }
+.gt-ligne { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: var(--e-1) 0; border: 0; background: none; color: var(--encre); font: inherit; text-align: left; }
+button.gt-ligne { cursor: pointer; border-radius: var(--rayon-2); }
+button.gt-ligne:focus-visible { outline: none; box-shadow: var(--anneau); }
+.gt-ligne > b { overflow: hidden; font-size: var(--texte-m); font-weight: var(--graisse-moyenne); white-space: nowrap; text-overflow: ellipsis; }
+.gt-ligne > small { font-size: var(--texte-xs); color: var(--encre-3); }
+.gt-actions { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.gt-rang { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); font-size: var(--texte-s); color: var(--encre-2); }
+/* Saisie des cibles de la série : le champ prend la place, le bouton se cale sous son libellé. */
+.gt-saisie { display: flex; align-items: flex-end; gap: var(--e-2); }
+.gt-saisie > :first-child { flex: 1; min-width: 0; }
+
+/* Graphiques de provisions : marques fines, valeurs et libellés à l'encre du texte, origine en filet. */
+.gt-graphique { display: block; width: 100%; height: auto; overflow: visible; }
+.gt-g-origine { stroke: var(--filet-fort); stroke-width: 1px; }
+.gt-g-libelle { fill: var(--encre-2); font: var(--graisse-normale) 11px var(--police); }
+.gt-g-valeur { fill: var(--encre); font: var(--graisse-moyenne) 10.5px var(--police); font-variant-numeric: tabular-nums; }
+.gt-g-valeur.absente { fill: var(--encre-3); font-style: italic; font-weight: var(--graisse-normale); }
+.gt-g-total .gt-g-libelle { fill: var(--encre); font-weight: var(--graisse-forte); }
+.gt-g-legende { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin: 0; padding: 0; list-style: none; font-size: var(--texte-xs); color: var(--encre-2); }
+.gt-g-legende li { display: inline-flex; align-items: center; gap: var(--e-1); }
+.gt-g-legende i { width: 10px; height: 10px; border-radius: 2px; }
+.gt-tableau { width: 100%; border-collapse: collapse; font-size: var(--texte-s); }
+.gt-tableau th, .gt-tableau td { padding: var(--e-1) var(--e-2); border-bottom: 1px solid var(--filet-doux); text-align: left; font-weight: var(--graisse-normale); color: var(--encre-2); }
+.gt-tableau thead th { font-size: var(--texte-xs); color: var(--encre-3); }
+.gt-tableau .chiffres { text-align: right; white-space: nowrap; }
+.gt-tableau td { color: var(--encre); }
+.gt-tableau tr.total th, .gt-tableau tr.total td { border-bottom: 0; font-weight: var(--graisse-forte); color: var(--encre); }

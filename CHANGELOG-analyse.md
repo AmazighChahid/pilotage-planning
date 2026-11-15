@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 2.0.0 — 15/11/2026
+
+- Le format .analyse réunit une étude et ses versions successives dans un même fichier. Depuis l’accueil, l’utilisateur peut reprendre un brouillon conservé dans le navigateur ou rouvrir une étude récente.
+- Huit écrans guident l’analyse, de l’import des plannings à la production du rapport. L’outil fonctionne dans le navigateur, sans installation ni serveur.
+
 ## 1.8.1 — 25/10/2026
 
 - Le fichier de préparation Excel comprend un onglet « Planning global ». Pour une revue par segment, l’outil génère un fichier par segment, les regroupe dans une archive .zip et relit l’ensemble des fichiers remplis en une seule fois.

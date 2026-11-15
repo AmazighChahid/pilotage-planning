@@ -1,0 +1,65 @@
+/* Panneaux de format : en-tête, faits de l'élément, sections de propriétés en rangées serrées (libellé et provenance, contrôle, retour aux réglages), pastilles et pictogrammes. Couleurs : jetons de theme.css. */
+.fmt { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); color: var(--encre); font-size: var(--texte-m); }
+.fmt-tete { display: flex; align-items: flex-start; gap: var(--e-2); padding: 12px var(--e-2) 8px var(--e-4); border-bottom: 1px solid var(--filet); }
+.fmt-titres { flex: 1; min-width: 0; }
+.fmt-titres h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-base); }
+.fmt-titres p { margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--texte-s); color: var(--encre-3); }
+.fmt-corps { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px var(--e-3) var(--e-4) var(--e-4); }
+.fmt > .vide { padding: var(--e-6) var(--e-4); }
+
+/* Faits de l'élément */
+.fmt-faits { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px var(--e-3); padding: 8px 10px; border-radius: var(--rayon-3); background: var(--surface-creuse); font-size: var(--texte-s); }
+.fmt-faits span { color: var(--encre-3); white-space: nowrap; }
+.fmt-faits b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--graisse-moyenne); color: var(--encre); }
+.fmt-etiquette { display: block; margin-bottom: 4px; font-size: var(--texte-xs); font-weight: var(--graisse-forte); color: var(--encre-3); }
+.fmt-corps > .champ { gap: 3px; }
+.fmt-corps > .champ .champ-libelle { font-size: var(--texte-xs); color: var(--encre-3); }
+
+/* Sections et rangées */
+.fmt-section { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--filet-doux); }
+.fmt-section h3 { margin-bottom: 4px; font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.fmt-propriete { display: grid; grid-template-columns: 78px minmax(0, 1fr) 24px; align-items: center; gap: var(--e-2); min-height: 32px; }
+.fmt-propriete.large { grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: "libelle rendre" "controle controle"; row-gap: 4px; padding: 4px 0; }
+.fmt-propriete.large .fmt-libelle { grid-area: libelle; flex-direction: row; align-items: baseline; gap: 6px; }
+.fmt-propriete.large .fmt-controle { grid-area: controle; }
+.fmt-propriete.large .fmt-rendre { grid-area: rendre; }
+.fmt-libelle { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.fmt-libelle span { font-size: var(--texte-s); color: var(--encre-2); }
+.fmt-origine { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--encre-3); }
+.fmt-origine.retouche { color: var(--accent); font-weight: var(--graisse-forte); }
+.fmt-controle { min-width: 0; }
+.fmt-rendre { display: grid; place-items: center; }
+.fmt-propriete .champ-cadre { min-height: 28px; }
+.fmt-propriete .champ-cadre input, .fmt-propriete .liste-declencheur { height: 26px; font-size: var(--texte-s); }
+.fmt-propriete .champ { max-width: 150px; }
+.fmt-propriete .segmente button { padding: 0 8px; }
+.fmt-ligne { display: flex; align-items: center; gap: 6px; }
+
+/* Pastilles de couleur : couleurs du document */
+.fmt-teintes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.fmt-teinte { position: relative; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 1px solid var(--filet-fort); border-radius: 5px; color: var(--encre-3); cursor: pointer; transition: transform var(--duree-instant) var(--courbe-entree); }
+.fmt-teinte:hover { transform: scale(1.12); }
+.fmt-teinte[aria-checked="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+.fmt-teinte.sans { background: linear-gradient(135deg, transparent 44%, var(--defavorable) 44%, var(--defavorable) 56%, transparent 56%); }
+.fmt-teinte.libre { border-style: dashed; }
+.fmt-teinte.libre.posee { border-style: solid; }
+.fmt-teinte.libre input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.fmt-mixte { font-size: var(--texte-xs); font-style: italic; color: var(--encre-3); }
+
+/* Pictogrammes */
+.fmt-pictos { display: flex; flex-wrap: wrap; gap: 3px; }
+.fmt-picto { display: grid; place-items: center; width: 30px; height: 24px; padding: 0; border: 1px solid var(--filet); border-radius: var(--rayon-2); background: var(--surface-2); color: var(--encre-2); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.fmt-picto:hover { border-color: var(--filet-fort); color: var(--encre); }
+.fmt-picto[aria-checked="true"], .fmt-picto[aria-pressed="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--accent); }
+.fmt-picto.mixte { border-style: dashed; }
+
+/* Objet : dates de la période, phrase de mise à jour, pied */
+.fmt-dates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); }
+.fmt-dates .champ { gap: 3px; }
+.fmt-dates .champ-libelle { font-size: var(--texte-xs); color: var(--encre-3); }
+.fmt-dates .champ-cadre { min-height: 28px; }
+.fmt-date { height: 26px; font-size: var(--texte-s); color-scheme: inherit; }
+.fmt-section > .champ .champ-cadre { min-height: 28px; }
+.fmt-section > .segmente { align-self: flex-start; margin-top: 4px; }
+.fmt-phrase { margin-top: 4px; padding: 8px 10px; border-left: 2px solid var(--info); border-radius: 0 var(--rayon-2) var(--rayon-2) 0; background: var(--info-fond); font-size: var(--texte-s); line-height: 1.4; color: var(--encre-2); }
+.fmt-pied { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--filet-doux); }

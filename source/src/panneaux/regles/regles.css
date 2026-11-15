@@ -1,0 +1,52 @@
+/* Règles et constructeur de conditions : liste ordonnée serrée, éditeur déplié sous la règle, conditions sur deux lignes. Couleurs : jetons de theme.css seulement. */
+
+/* Tête du panneau */
+.rg-tete, .gb-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-3); padding: var(--e-3) var(--e-3) var(--e-2); }
+.rg-tete h2, .gb-tete h2 { font-size: var(--texte-base); }
+.rg-tete p, .gb-tete p { margin-top: 2px; font-size: var(--texte-s); line-height: 1.35; color: var(--encre-3); }
+
+/* Liste des règles */
+.rg-liste { display: flex; flex-direction: column; gap: 4px; padding: 0 var(--e-2) var(--e-6); }
+.rg-regle { position: relative; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-2); transition: border-color var(--duree-rapide) var(--courbe-entree), box-shadow var(--duree-rapide) var(--courbe-entree); }
+.rg-regle:hover { border-color: var(--filet); }
+.rg-regle.ouverte { border-color: var(--accent-trait); box-shadow: var(--elevation-2); }
+.rg-regle.inactive .rg-apercu, .rg-regle.inactive .rg-textes { opacity: .5; }
+.rg-ligne { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 2px; padding: 3px 4px 3px 2px; }
+.rg-resume { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; padding: 4px 6px 4px 2px; border: 0; border-radius: var(--rayon-2); background: none; text-align: left; }
+.rg-resume:hover { background: var(--survol); }
+.rg-apercu { display: grid; place-items: center; height: 22px; border-radius: var(--rayon-1); background: var(--pp-fond-page); color: var(--encre-3); }
+.rg-textes { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.rg-textes strong { overflow: hidden; font-size: var(--texte-m); font-weight: var(--graisse-forte); color: var(--encre); text-overflow: ellipsis; white-space: nowrap; }
+.rg-textes small { overflow: hidden; font-size: var(--texte-xs); color: var(--encre-3); text-overflow: ellipsis; white-space: nowrap; }
+.rg-compte { min-width: 24px; padding: 1px 7px; border-radius: var(--rayon-plein); background: var(--accent-fond); font-size: var(--texte-xs); font-weight: var(--graisse-forte); text-align: center; color: var(--accent); }
+
+/* Éditeur déplié */
+.rg-editeur { overflow: hidden; border-top: 1px solid var(--filet-doux); }
+.rg-corps { display: flex; flex-direction: column; gap: 6px; padding: var(--e-2) 10px 10px; }
+.rg-effet { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px; }
+.rg-effet.pleine { align-items: start; }
+.rg-touches { display: flex; align-items: baseline; gap: 4px; padding: 6px 10px; border-radius: var(--rayon-2); background: var(--accent-fond); font-size: var(--texte-s); color: var(--encre-2); }
+.rg-touches .compteur { font-size: var(--texte-l); font-weight: var(--graisse-forte); color: var(--accent); }
+
+/* Constructeur de conditions */
+.cf { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cf-tous { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--texte-s); color: var(--encre-2); }
+.cf-vide { font-size: var(--texte-s); color: var(--encre-3); }
+.cf-condition { display: flex; flex-direction: column; gap: 4px; padding: 6px 4px 6px 6px; border: 1px solid var(--filet-doux); border-radius: var(--rayon-3); background: var(--surface-creuse); min-width: 0; }
+.cf-ligne { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; }
+.cf-ligne.cf-suite { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 30px 0 32px; }
+.cf-ligne.cf-suite.seule { grid-template-columns: minmax(0, 1fr); }
+.cf-ligne.cf-suite > .segmente { justify-self: start; }
+.cf-lien { font-size: var(--texte-xs); font-weight: var(--graisse-forte); letter-spacing: .04em; text-transform: uppercase; text-align: right; color: var(--accent); }
+.cf-champ, .cf-op, .cf-valeur { min-width: 0; }
+.cf-puces { display: flex; flex-wrap: wrap; gap: 4px; max-height: 132px; padding: 0 30px 0 32px; overflow-y: auto; }
+.cf-puce { height: 24px; padding: 0 9px; border: 1px solid var(--filet); border-radius: var(--rayon-plein); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.cf-puce:hover { border-color: var(--filet-fort); color: var(--encre); }
+.cf-puce[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-fond); color: var(--encre); }
+.cf-ajouter { align-self: flex-start; }
+
+/* Panneau étroit : opérateur et valeur l'un sous l'autre, sans la marge de la croix */
+@container (max-width: 380px) {
+  .cf-ligne.cf-suite { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .cf-puces { padding-right: 0; }
+}

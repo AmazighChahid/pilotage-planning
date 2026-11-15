@@ -1,0 +1,9 @@
+/* Pièces partagées par l'affectation et le format : pastille d'un élément (couleur du document), puces de nature. Couleurs de l'habillage : jetons de theme.css. */
+.mp-teinte { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.mp-teinte.jalon { width: 9px; height: 9px; margin: 0 1px; border-radius: 1px; transform: rotate(45deg); }
+.mp-teinte.sans { background: transparent; box-shadow: inset 0 0 0 1.5px var(--encre-3); }
+
+.mp-natures { display: flex; flex-wrap: wrap; gap: 4px; }
+.mp-nature { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 7px; border: 1px solid var(--filet); border-radius: var(--rayon-plein); background: var(--surface-2); color: var(--encre-2); font-size: var(--texte-s); font-weight: var(--graisse-moyenne); white-space: nowrap; transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree), color var(--duree-rapide) var(--courbe-entree); }
+.mp-nature:hover { border-color: var(--filet-fort); color: var(--encre); }
+.mp-nature[aria-checked="true"] { border-color: var(--accent-trait); background: var(--accent-fond); color: var(--encre); box-shadow: inset 0 0 0 1px var(--accent-trait); }

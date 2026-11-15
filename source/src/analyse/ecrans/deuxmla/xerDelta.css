@@ -1,0 +1,9 @@
+/* XER delta pour P6 (A75) : barre de l'onglet Re-prévisions, zone de dépôt du XER source, bilan. */
+.dm-xer { display: flex; flex: none; align-items: center; gap: var(--e-3); margin-bottom: var(--e-3); }
+.dm-xer-raison { font-size: var(--texte-s); color: var(--encre-3); }
+.dm-xer-depot { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-4); border: 1px dashed var(--filet-fort); border-radius: var(--rayon-3); background: var(--surface-2); font-size: var(--texte-m); color: var(--encre-2); transition: border-color var(--duree-rapide) var(--courbe-entree), background-color var(--duree-rapide) var(--courbe-entree); }
+.dm-xer-depot.survol { border-color: var(--accent-trait); background: var(--accent-fond); }
+.dm-xer-depot > span { flex: 1; }
+.dm-xer-corps { display: flex; flex-direction: column; gap: var(--e-4); }
+.dm-xer-procedure { display: flex; align-items: flex-start; gap: var(--e-2); font-size: var(--texte-s); color: var(--encre-3); }
+.dm-xer-procedure svg { flex: none; margin-top: 2px; }
