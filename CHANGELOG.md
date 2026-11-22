@@ -2,6 +2,14 @@
 
 Versions de l'outil Master plan, de la plus récente à la plus ancienne. Ce fichier est aussi celui que montre « À propos de Master plan », dans le menu Aide.
 
+## 2.1.0 — 22/11/2026
+
+- La commande « + Saisie » permet de créer une phase ou un jalon sans tâche rattachée. Les dates, l’avancement et la nature se renseignent à chaque mise à jour. Ces éléments apparaissent dans le planning, les comparaisons de dates et les exports.
+- Les commandes « + Phase » et « Rattacher » sont accessibles sur chaque ligne de tâche. Un crayon permet de modifier une phase et le survol affiche le détail d’une phase ou d’un jalon.
+- Le panneau de rattachement est redimensionnable. Un clic sur le compteur affiche les tâches restant à rattacher.
+- Un résumé ouvre l’écran des changements. La barre d’outils est recentrée, le menu Affichage regroupe les options de présentation et les libellés sont harmonisés.
+- Planisware (avant-projet) — Premiers essais d’intégration de plannings Planisware dans la vue consolidée.
+
 ## 2.0.0 — 15/11/2026
 
 - Depuis l’accueil, un assistant guide la création du document, du choix des plannings et du gabarit jusqu’à la sélection des tâches, du titre et de la date. L’application fonctionne dans le navigateur, sans installation ni serveur.

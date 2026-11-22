@@ -2,6 +2,11 @@
 
 Versions de l'outil Analyse planning, de la plus récente à la plus ancienne.
 
+## 2.1.0 — 22/11/2026
+
+- À l’issue d’une revue 2MLA, un export XER delta permet de reporter dans Primavera P6 les prévisions révisées et les commentaires de séance.
+- Planisware (avant-projet). Premiers essais d’intégration de plannings Planisware dans l’analyse.
+
 ## 2.0.0 — 15/11/2026
 
 - Le format .analyse réunit une étude et ses versions successives dans un même fichier. Depuis l’accueil, l’utilisateur peut reprendre un brouillon conservé dans le navigateur ou rouvrir une étude récente.
