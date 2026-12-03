@@ -1,5 +1,9 @@
 # Pilotage planning
 
+**[Télécharger l’application pour Windows](https://github.com/AmazighChahid/pilotage-planning/releases/latest/download/pilotage-planning-windows.zip)**
+
+Extraire le ZIP puis ouvrir le lanceur. Aucune compilation nécessaire.
+
 Outils de pilotage du planning de projet : Master plan et Analyse planning, deux pages autonomes sur un moteur commun.
 
 ## Master plan
